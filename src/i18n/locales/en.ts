@@ -1,43 +1,115 @@
 import type fr from './fr'
 
 const en: typeof fr = {
-  nav: { about: 'About', work: 'Work', stack: 'Stack', contact: 'Contact', menu: 'Menu', close: 'Close' },
+  nav: {
+    about: 'Profile',
+    experience: 'Experience',
+    work: 'Projects',
+    skills: 'Skills',
+    contact: 'Contact',
+    menu: 'Menu',
+    close: 'Close',
+  },
   hero: {
-    eyebrow: 'Portfolio — 2026',
-    role: 'Creative front-end developer',
-    intro: 'I build lively, fast and carefully crafted interfaces where every interaction earns its place.',
-    available: 'Available for new projects',
-    scroll: 'Scroll',
+    eyebrow: 'Full-stack · Tech lead · Lyon',
+    role: 'Full-stack developer',
+    intro:
+      'Full-stack engineer and tech lead. I align product vision with delivery, with a strong interest in market mechanics and quantitative systems.',
+    primary: 'View experience',
+    secondary: 'Get in touch',
+    open: 'Open',
+    closed: 'Closed',
+    chart: 'Index · base 100 · illustrative data',
   },
   about: {
-    label: 'About',
-    text: 'I turn ideas into memorable web experiences. Sitting between design and engineering, I care about motion, rhythm and detail so that every page makes you want to keep going.',
-    p1: { title: 'Motion with meaning', body: 'An animation guides the eye, explains a state change or adds character. Never decoration for its own sake.' },
-    p2: { title: 'Performance first', body: '60 frames per second, lightweight pages and smooth rendering, on mobile too.' },
-    p3: { title: 'Accessible by default', body: 'Keyboard navigation, careful contrast and respect for reduced-motion preferences.' },
+    label: 'Profile',
+    text: 'Full-stack engineer and tech lead with solid experience aligning product vision and delivery. Passionate about market mechanics and quantitative systems, I want to put my engineering background to work in FinTech.',
+    facts: {
+      location: { label: 'Location', value: 'Lyon area, France' },
+      role: { label: 'Current role', value: 'Technical lead — Azygo' },
+      education: {
+        label: 'Education',
+        value: 'Master’s degree, Full-Stack Development Expert, Ynov Lyon (expected 2027, RNCP level 7)',
+      },
+      languages: { label: 'Languages', value: 'French (native) · English (professional, B2 / C1)' },
+      focus: { label: 'Heading', value: 'FinTech, markets, quantitative systems' },
+      offMarket: { label: 'Off-market', value: 'Running, climbing, tennis, piano' },
+    },
   },
-  work: { label: 'Selected projects', title: 'Recent work', hint: 'Keep scrolling', view: 'View' },
+  experience: {
+    label: 'Track record',
+    title: 'Experience',
+    azygo: {
+      role: 'Technical lead and full-stack developer',
+      period: 'Nov 2025 — Present',
+      place: 'Lyon, France',
+      b1: {
+        label: 'Project governance',
+        text: 'Led the creative and product initiative, coordinating cross-functional work on the brand identity redesign and the development of a custom CRM.',
+      },
+      b2: {
+        label: 'Product design and UI/UX',
+        text: 'Designed end-to-end user journeys and interactive prototypes in Figma, balancing user experience with technical constraints.',
+      },
+      b3: {
+        label: 'Full-stack development',
+        text: 'Built responsive web interfaces with Vue.js and scalable backend APIs with Laravel, running on containerised Docker environments.',
+      },
+    },
+    ucly: {
+      role: 'Technical project lead and software engineer',
+      period: 'Work-study',
+      place: 'Lyon, France',
+      b1: {
+        label: 'Project leadership',
+        text: 'Led the end-to-end integration and rollout of the central interoperability bridge between the institution’s ERP and the Moodle LMS platform.',
+      },
+      b2: {
+        label: 'Data engineering and PL/SQL',
+        text: 'Developed and optimised complex stored procedures, triggers and relational schemas in Oracle PL/SQL to guarantee reliable data synchronisation.',
+      },
+      b3: {
+        label: 'Symfony and backend development',
+        text: 'Designed and maintained several educational web applications with Symfony (PHP), integrating internal services and containerising environments with Docker.',
+      },
+    },
+  },
+  work: { label: 'Portfolio', title: 'Projects', view: 'Open', symbol: 'Symbol', name: 'Project', stack: 'Stack' },
   projects: {
-    nebula: { category: 'Immersive experience', description: 'WebGL showcase site for a music studio, with a scene that reacts to sound.' },
-    atlas: { category: 'Editorial platform', description: 'Statically rendered online magazine with page transitions and offline reading.' },
-    pulse: { category: 'Dashboard', description: 'Real-time data visualisation with animated, interactive charts.' },
-    orbit: { category: 'Launch site', description: 'Scroll-driven product page with a 3D model you can spin around.' },
+    pea: {
+      category: 'Quantitative finance',
+      description:
+        'Asset allocation and decision-support engine for a French PEA account: core / satellite management, multi-period walk-forward calibration and smart rebalancing of deposits.',
+    },
+    nexus: {
+      category: 'Desktop app',
+      description:
+        'Widget-based desktop dashboard (calendar, mail, memos, to-dos, AI assistant), built with Tauri and Vue.',
+    },
+    azygo: {
+      category: 'Product · CRM',
+      description:
+        'Custom CRM and brand identity redesign: user journeys, Figma prototypes, Vue.js interfaces and Laravel APIs.',
+    },
   },
-  stack: {
-    label: 'Stack',
-    title: 'Tools of choice',
-    frontend: { title: 'Front-end', note: 'Solid, typed foundations.' },
-    motion: { title: 'Motion', note: 'From smooth scrolling to shaders.' },
-    design: { title: 'Design', note: 'From mockup to component.' },
-    tooling: { title: 'Tooling', note: 'Test, ship, repeat.' },
+  skills: {
+    label: 'Allocation',
+    title: 'Skills',
+    fullstack: 'Full-stack engineering and APIs',
+    database: 'Databases and architecture',
+    data: 'Data and automation',
+    delivery: 'Project leadership',
+    product: 'Product-tech alignment',
+    problem: 'Problem solving',
+    groups: { front: 'Front-end', back: 'Back-end', data: 'Data', tools: 'Tools' },
   },
   contact: {
     label: 'Contact',
-    title: 'Let’s work together',
+    title: 'Let’s talk about your next project.',
     cta: 'Send an email',
-    note: 'A project, an idea or just a question? My inbox is open.',
+    note: 'Open to FinTech opportunities and full-stack projects.',
   },
-  footer: { localTime: 'Local time', backToTop: 'Back to top', builtWith: 'Built with Vue, GSAP and a lot of coffee.' },
+  footer: { localTime: 'Lyon', backToTop: 'Back to top' },
 }
 
 export default en

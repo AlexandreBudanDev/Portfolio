@@ -26,56 +26,54 @@ onBeforeUnmount(() => window.clearInterval(timer))
 </script>
 
 <template>
-  <section id="contact" class="relative overflow-hidden px-6 pt-28 md:px-10 md:pt-44">
+  <section id="contact" class="relative overflow-hidden px-6 pt-20 md:px-10 md:pt-28">
     <div
       aria-hidden="true"
-      class="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-[radial-gradient(60%_100%_at_50%_100%,rgb(123_92_255/0.35),transparent)]"
+      class="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-[radial-gradient(60%_100%_at_50%_100%,rgb(70_214_160/0.1),transparent)]"
     />
 
-    <p v-reveal class="eyebrow">04 — {{ t('contact.label') }}</p>
+    <p v-reveal class="eyebrow">05 — {{ t('contact.label') }}</p>
     <SplitText
       tag="h2"
-      class="mt-6 block font-display text-[7.6vw] leading-[0.95] font-extrabold tracking-tighter uppercase"
+      class="mt-4 block max-w-3xl font-display text-4xl leading-[1.05] md:text-6xl"
       :text="t('contact.title')"
-      :stagger="0.08"
     />
+    <p v-reveal class="mt-6 max-w-md text-paper/65">{{ t('contact.note') }}</p>
 
-    <div class="mt-14 flex flex-col items-start justify-between gap-10 md:flex-row md:items-center">
-      <p v-reveal class="max-w-md text-lg text-paper/70">{{ t('contact.note') }}</p>
+    <div v-reveal class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
       <a
-        v-magnetic="0.4"
-        v-reveal
+        v-magnetic="0.25"
         :href="`mailto:${site.email}`"
-        class="group flex size-44 shrink-0 items-center justify-center rounded-full bg-accent text-center font-display text-lg font-bold text-ink transition-colors duration-500 hover:bg-paper md:size-56"
+        class="rounded-full bg-accent px-6 py-3 text-sm font-medium text-ink transition-colors duration-300 hover:bg-paper"
       >
-        <span class="transition-transform duration-500 ease-expo group-hover:scale-110">
-          {{ t('contact.cta') }} ↗
-        </span>
+        {{ t('contact.cta') }} ↗
+      </a>
+      <a
+        :href="`mailto:${site.email}`"
+        class="relative font-mono text-sm after:absolute after:inset-x-0 after:-bottom-1 after:h-px after:origin-right after:scale-x-0 after:bg-accent after:transition-transform after:duration-500 after:ease-expo hover:after:origin-left hover:after:scale-x-100"
+      >
+        {{ site.email }}
       </a>
     </div>
 
-    <footer class="mt-28 grid gap-6 border-t border-line py-8 text-sm text-paper/60 md:grid-cols-3 md:items-center">
+    <footer
+      class="mt-24 flex flex-col gap-4 border-t border-line py-6 font-mono text-[0.6875rem] tracking-wider text-mute sm:flex-row sm:items-center sm:justify-between"
+    >
+      <p>© {{ now.getFullYear() }} {{ site.name }}</p>
       <p>
-        <span class="eyebrow mr-3">{{ t('footer.localTime') }}</span>
-        <span class="tabular-nums">{{ localTime }}</span>
+        <span class="uppercase">{{ t('footer.localTime') }}</span>
+        <span class="ml-2 text-paper/80 tabular-nums">{{ localTime }}</span>
       </p>
-      <ul class="flex gap-6 md:justify-center">
+      <ul class="flex gap-6">
         <li v-for="social in site.socials" :key="social.label">
-          <a
-            :href="social.href"
-            target="_blank"
-            rel="noreferrer"
-            class="relative text-paper after:absolute after:inset-x-0 after:-bottom-1 after:h-px after:origin-right after:scale-x-0 after:bg-accent after:transition-transform after:duration-500 after:ease-expo hover:after:origin-left hover:after:scale-x-100"
-          >
-            {{ social.label }}
+          <a :href="social.href" target="_blank" rel="noreferrer" class="uppercase transition-colors hover:text-paper">
+            {{ social.label }} ↗
           </a>
         </li>
+        <li>
+          <a href="#top" class="uppercase transition-colors hover:text-paper">{{ t('footer.backToTop') }} ↑</a>
+        </li>
       </ul>
-      <p class="flex items-center gap-6 md:justify-end">
-        <span>© {{ now.getFullYear() }} {{ site.name }}</span>
-        <a href="#top" class="eyebrow transition-colors hover:text-paper">{{ t('footer.backToTop') }} ↑</a>
-      </p>
-      <p class="text-paper/40 md:col-span-3">{{ t('footer.builtWith') }}</p>
     </footer>
   </section>
 </template>

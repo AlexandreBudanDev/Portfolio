@@ -1,6 +1,7 @@
 import '@fontsource-variable/inter'
+import '@fontsource/instrument-serif/400-italic.css'
+import '@fontsource/instrument-serif/400.css'
 import '@fontsource-variable/jetbrains-mono'
-import '@fontsource-variable/syne'
 import { createApp } from 'vue'
 import App from './App.vue'
 import { vMagnetic } from './directives/magnetic'

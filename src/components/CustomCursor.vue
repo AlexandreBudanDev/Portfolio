@@ -55,12 +55,12 @@ onBeforeUnmount(() => cleanup?.())
     class="pointer-events-none fixed top-0 left-0 z-[70] flex items-center justify-center rounded-full opacity-0 transition-[width,height,background-color,border-color] duration-300 ease-expo"
     :class="
       label
-        ? 'size-24 border border-transparent bg-accent text-ink'
+        ? 'size-16 border border-transparent bg-accent text-ink'
         : active
-          ? 'size-14 border border-accent bg-accent/10'
-          : 'size-8 border border-paper/50'
+          ? 'size-10 border border-accent bg-accent/10'
+          : 'size-5 border border-paper/40'
     "
   >
-    <span v-if="label" class="font-mono text-[0.7rem] font-medium tracking-widest uppercase">{{ label }}</span>
+    <span v-if="label" class="font-mono text-[0.625rem] font-medium tracking-wider uppercase">{{ label }}</span>
   </div>
 </template>

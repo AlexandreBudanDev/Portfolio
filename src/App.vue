@@ -8,9 +8,10 @@ import SiteHeader from './components/SiteHeader.vue'
 import { initSmoothScroll, lockScroll, ScrollTrigger } from './lib/motion'
 import AboutSection from './sections/AboutSection.vue'
 import ContactSection from './sections/ContactSection.vue'
+import ExperienceSection from './sections/ExperienceSection.vue'
 import HeroSection from './sections/HeroSection.vue'
-import MarqueeBand from './sections/MarqueeBand.vue'
-import StackSection from './sections/StackSection.vue'
+import SkillsSection from './sections/SkillsSection.vue'
+import TickerTape from './sections/TickerTape.vue'
 import WorkSection from './sections/WorkSection.vue'
 
 const { locale } = useI18n()
@@ -44,10 +45,11 @@ watch(locale, async () => {
     <SiteHeader />
     <main>
       <HeroSection :ready="ready" />
-      <MarqueeBand />
+      <TickerTape />
       <AboutSection />
+      <ExperienceSection />
       <WorkSection />
-      <StackSection />
+      <SkillsSection />
       <ContactSection />
     </main>
   </div>

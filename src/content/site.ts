@@ -1,52 +1,89 @@
-// PLACEHOLDER CONTENT — everything in this file (and the matching texts in
-// src/i18n/locales) is sample data. Replace it with the real thing.
+// Identity and structured data. The matching texts live in src/i18n/locales.
 
 export const site = {
   name: 'Alexandre Budan',
-  firstName: 'Alexandre',
-  lastName: 'Budan',
   initials: 'AB',
-  email: 'hello@example.com',
+  /** Exchange-style symbol used by the chart and the preloader */
+  ticker: 'ABUD',
+  email: 'alexandrebudan@outlook.com',
   timeZone: 'Europe/Paris',
-  socials: [
-    { label: 'GitHub', href: 'https://github.com/AlexandreBudan' },
-    { label: 'LinkedIn', href: '#' },
-    { label: 'Dribbble', href: '#' },
-  ],
+  socials: [{ label: 'GitHub', href: 'https://github.com/AlexandreBudan' }],
 } as const
+
+export interface Experience {
+  /** Key of the translated texts under `experience.<id>` */
+  id: 'azygo' | 'ucly'
+  company: string
+  stack: string[]
+}
+
+export const experiences: Experience[] = [
+  { id: 'azygo', company: 'Azygo', stack: ['Vue.js', 'Laravel', 'Docker', 'Figma'] },
+  { id: 'ucly', company: 'UCLy', stack: ['Symfony', 'PHP', 'Oracle PL/SQL', 'Moodle', 'Docker', 'Git'] },
+]
 
 export interface Project {
   /** Key of the translated texts under `projects.<id>` */
-  id: 'nebula' | 'atlas' | 'pulse' | 'orbit'
+  id: 'pea' | 'nexus' | 'azygo'
+  /** Short exchange-style symbol shown in the holdings table */
+  ticker: string
   title: string
-  year: string
   stack: string[]
-  /** Base hue (0–360) of the generated cover art */
-  hue: number
-  href: string
+  href?: string
 }
 
 export const projects: Project[] = [
-  { id: 'nebula', title: 'Nébula', year: '2026', stack: ['Vue 3', 'WebGL', 'GSAP'], hue: 258, href: '#' },
-  { id: 'atlas', title: 'Atlas', year: '2025', stack: ['Nuxt', 'TypeScript', 'Tailwind'], hue: 190, href: '#' },
-  { id: 'pulse', title: 'Pulse', year: '2025', stack: ['Vue 3', 'Pinia', 'D3'], hue: 78, href: '#' },
-  { id: 'orbit', title: 'Orbit', year: '2024', stack: ['Vite', 'Three.js', 'Lenis'], hue: 330, href: '#' },
+  {
+    id: 'pea',
+    ticker: 'PEA',
+    title: 'PEA Engine',
+    stack: ['Python', 'pandas', 'NumPy', 'Docker'],
+    href: 'https://github.com/AlexandreBudan/PEA-management',
+  },
+  {
+    id: 'nexus',
+    ticker: 'NXS',
+    title: 'Nexus Desk',
+    stack: ['Tauri', 'Vue 3', 'TypeScript', 'Pinia'],
+    href: 'https://github.com/AlexandreBudan/nexus-desk',
+  },
+  { id: 'azygo', ticker: 'AZG', title: 'Azygo CRM', stack: ['Vue.js', 'Laravel', 'Docker', 'Figma'] },
 ]
 
-export const marquee = [
-  'Vue 3',
+export const tape = [
+  'Vue.js',
   'TypeScript',
-  'GSAP',
-  'WebGL',
-  'Motion design',
-  'Tailwind CSS',
-  'Design systems',
-  'Creative coding',
+  'Laravel',
+  'Symfony',
+  'PHP',
+  'Python',
+  'Oracle PL/SQL',
+  'Docker',
+  'Figma',
+  'Git',
 ]
+
+/** Skill levels as drawn on the CV (0–1), rendered as bars without figures. */
+export const skills = [
+  { id: 'fullstack', level: 0.9 },
+  { id: 'database', level: 0.85 },
+  { id: 'data', level: 0.8 },
+  { id: 'delivery', level: 0.9 },
+  { id: 'product', level: 0.8 },
+  { id: 'problem', level: 0.85 },
+] as const
 
 export const stack = [
-  { id: 'frontend', items: ['Vue 3', 'Nuxt', 'TypeScript', 'Pinia', 'Vite'] },
-  { id: 'motion', items: ['GSAP', 'ScrollTrigger', 'Lenis', 'WebGL / GLSL', 'Three.js'] },
-  { id: 'design', items: ['Figma', 'Design systems', 'Tailwind CSS', 'Typography'] },
-  { id: 'tooling', items: ['Vitest', 'Playwright', 'Git', 'CI / CD'] },
+  { id: 'front', items: ['Vue.js', 'TypeScript', 'Pinia', 'Tailwind CSS', 'Tauri'] },
+  { id: 'back', items: ['Laravel', 'Symfony', 'PHP', 'Python'] },
+  { id: 'data', items: ['Oracle PL/SQL', 'pandas', 'NumPy'] },
+  { id: 'tools', items: ['Docker', 'Git', 'Figma', 'Moodle'] },
+] as const
+
+/** Regular trading hours in each exchange's own time zone (holidays ignored). */
+export const markets = [
+  { code: 'PAR', timeZone: 'Europe/Paris', open: 9 * 60, close: 17 * 60 + 30 },
+  { code: 'LON', timeZone: 'Europe/London', open: 8 * 60, close: 16 * 60 + 30 },
+  { code: 'NYC', timeZone: 'America/New_York', open: 9 * 60 + 30, close: 16 * 60 },
+  { code: 'TYO', timeZone: 'Asia/Tokyo', open: 9 * 60, close: 15 * 60 + 30 },
 ] as const

@@ -20,14 +20,14 @@ onMounted(() => {
     .timeline()
     .to(counter, {
       value: 100,
-      duration: 1.6,
+      duration: 1.3,
       ease: 'power2.inOut',
-      onUpdate: () => (progress.value = Math.round(counter.value)),
+      onUpdate: () => (progress.value = counter.value),
     })
     .add(() => emit('done'), '+=0.15')
     .to(root.value, {
       yPercent: -100,
-      duration: 1.1,
+      duration: 0.9,
       ease: 'expo.inOut',
       onComplete: () => (visible.value = false),
     })
@@ -38,16 +38,17 @@ onMounted(() => {
   <div
     v-if="visible"
     ref="root"
-    class="fixed inset-0 z-[100] flex flex-col justify-between bg-ink p-6 md:p-10"
+    class="fixed inset-0 z-[100] flex items-center justify-center bg-ink"
     aria-hidden="true"
   >
-    <span class="eyebrow">{{ site.name }}</span>
-    <div class="flex items-end justify-between">
-      <span class="font-display text-[22vw] leading-[0.8] font-extrabold tabular-nums md:text-[14vw]">
-        {{ progress }}
-      </span>
-      <span class="eyebrow pb-3">%</span>
+    <div class="w-48">
+      <div class="flex items-baseline justify-between font-mono text-xs">
+        <span class="text-mute">{{ site.ticker }}</span>
+        <span class="text-accent tabular-nums">{{ progress.toFixed(2) }}</span>
+      </div>
+      <div class="mt-3 h-px bg-line">
+        <div class="h-full origin-left bg-accent" :style="{ transform: `scaleX(${progress / 100})` }" />
+      </div>
     </div>
-    <div class="absolute inset-x-0 bottom-0 h-1 origin-left bg-accent" :style="{ transform: `scaleX(${progress / 100})` }" />
   </div>
 </template>

@@ -7,7 +7,7 @@ import { lockScroll, ScrollTrigger } from '../lib/motion'
 
 const { t, locale } = useI18n()
 
-const links = ['about', 'work', 'stack', 'contact'] as const
+const links = ['about', 'experience', 'work', 'skills', 'contact'] as const
 const hidden = ref(false)
 const menuOpen = ref(false)
 let trigger: ScrollTrigger | undefined
@@ -32,17 +32,17 @@ onBeforeUnmount(() => trigger?.kill())
     class="fixed inset-x-0 top-0 z-50 transition-transform duration-500 ease-expo"
     :class="hidden && !menuOpen ? '-translate-y-full' : 'translate-y-0'"
   >
-    <div class="flex items-center justify-between px-6 py-5 md:px-10">
-      <a v-magnetic href="#top" class="font-display text-xl font-extrabold tracking-tight" :aria-label="site.name">
+    <div class="flex items-center justify-between px-6 py-4 md:px-10">
+      <a v-magnetic href="#top" class="font-display text-2xl italic" :aria-label="site.name">
         {{ site.initials }}<span class="text-accent">.</span>
       </a>
 
-      <nav class="hidden items-center gap-1 rounded-full border border-line bg-ink/50 p-1 backdrop-blur-xl md:flex">
+      <nav class="hidden items-center gap-0.5 rounded-full border border-line bg-ink/60 p-1 backdrop-blur-xl lg:flex">
         <a
           v-for="link in links"
           :key="link"
           :href="`#${link}`"
-          class="rounded-full px-4 py-2 text-sm text-paper/70 transition-colors duration-300 hover:bg-paper hover:text-ink"
+          class="rounded-full px-3.5 py-1.5 text-[0.8125rem] text-paper/70 transition-colors duration-300 hover:bg-paper hover:text-ink"
         >
           {{ t(`nav.${link}`) }}
         </a>
@@ -65,7 +65,7 @@ onBeforeUnmount(() => trigger?.kill())
         </div>
         <button
           type="button"
-          class="rounded-full border border-line bg-ink/50 px-4 py-2 font-mono text-xs uppercase backdrop-blur-xl md:hidden"
+          class="rounded-full border border-line bg-ink/50 px-4 py-2 font-mono text-xs uppercase backdrop-blur-xl lg:hidden"
           :aria-expanded="menuOpen"
           @click="menuOpen = !menuOpen"
         >
@@ -76,7 +76,7 @@ onBeforeUnmount(() => trigger?.kill())
 
     <!-- Mobile menu -->
     <nav
-      class="fixed inset-0 -z-10 flex flex-col justify-center gap-2 bg-ink px-6 transition-[clip-path] duration-700 ease-expo md:hidden"
+      class="fixed inset-0 -z-10 flex flex-col justify-center gap-2 bg-ink px-6 transition-[clip-path] duration-700 ease-expo lg:hidden"
       :class="menuOpen ? '[clip-path:inset(0)]' : 'pointer-events-none [clip-path:inset(0_0_100%_0)]'"
       :inert="!menuOpen"
     >
@@ -84,7 +84,7 @@ onBeforeUnmount(() => trigger?.kill())
         v-for="(link, index) in links"
         :key="link"
         :href="`#${link}`"
-        class="flex items-baseline gap-4 font-display text-5xl font-extrabold uppercase"
+        class="flex items-baseline gap-4 font-display text-4xl"
         @click="menuOpen = false"
       >
         <span class="eyebrow">0{{ index + 1 }}</span>

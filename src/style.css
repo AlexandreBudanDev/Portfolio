@@ -2,17 +2,18 @@
 @import "lenis/dist/lenis.css";
 
 @theme {
-  --font-display: "Syne Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 
-  --color-ink: #07070a;
-  --color-surface: #101016;
-  --color-line: rgb(255 255 255 / 0.1);
-  --color-paper: #f2f0ea;
-  --color-mute: #8b8b96;
-  --color-accent: #c6ff4a;
-  --color-violet: #7b5cff;
+  --color-ink: #0a0c0f;
+  --color-surface: #11151a;
+  --color-line: rgb(255 255 255 / 0.09);
+  --color-paper: #e9e6df;
+  --color-mute: #7d8590;
+  /* Market colours: accent doubles as "up", down is used sparingly */
+  --color-accent: #46d6a0;
+  --color-down: #f0616d;
 
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
@@ -30,10 +31,10 @@
 
   @keyframes pulse-dot {
     0% {
-      box-shadow: 0 0 0 0 rgb(198 255 74 / 0.6);
+      box-shadow: 0 0 0 0 rgb(70 214 160 / 0.6);
     }
     100% {
-      box-shadow: 0 0 0 0.75rem rgb(198 255 74 / 0);
+      box-shadow: 0 0 0 0.75rem rgb(70 214 160 / 0);
     }
   }
 }
@@ -71,22 +72,17 @@
     inset: 0;
     z-index: 60;
     pointer-events: none;
-    opacity: 0.07;
+    opacity: 0.05;
     mix-blend-mode: overlay;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
   .eyebrow {
     font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.18em;
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--color-mute);
-  }
-
-  .text-outline {
-    color: transparent;
-    -webkit-text-stroke: 1px rgb(242 240 234 / 0.45);
   }
 
   /* SplitText pieces stay masked until the component plays them */
@@ -109,8 +105,8 @@
     opacity: 0;
     transition: opacity 0.4s;
     background: radial-gradient(
-      420px circle at var(--mx, 50%) var(--my, 50%),
-      rgb(123 92 255 / 0.22),
+      360px circle at var(--mx, 50%) var(--my, 50%),
+      rgb(70 214 160 / 0.1),
       transparent 60%
     );
   }
