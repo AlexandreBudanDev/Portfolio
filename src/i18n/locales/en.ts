@@ -22,12 +22,10 @@ const en: typeof fr = {
     chart: 'Index · base 100 · illustrative data',
     status: {
       live: 'In progress',
-      dev: { label: 'Dev', text: 'Final-year project for my RNCP degree.' },
-      finance: {
-        label: 'Finance',
-        text: 'All 3 volumes of Strang’s Calculus, to strengthen my maths.',
-      },
-      other: { label: 'Other', text: 'Preparing for the TOEIC and TOEFL.' },
+      progress: 'Progress',
+      dev: { label: 'Dev', title: 'RNCP level 7', detail: 'Final-year project' },
+      finance: { label: 'Finance', title: 'Calculus · Strang', detail: '3 volumes · maths' },
+      other: { label: 'Other', title: 'TOEIC & TOEFL', detail: 'Exam preparation' },
     },
   },
   about: {

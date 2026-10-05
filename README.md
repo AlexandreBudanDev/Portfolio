@@ -20,8 +20,8 @@ npm run dev
 - **Graphique de cours vivant** — courbe générée en Canvas 2D qui « cote » en continu dans le hero, avec réticule et étiquette de prix au survol (données purement décoratives).
 - **Séances de marché en temps réel** — état ouvert / fermé de Paris, Londres, New York et Tokyo, calculé depuis l'heure réelle (jours fériés ignorés).
 - **Bandeau de cotation** — la stack défile comme un ticker, plus vite quand on scrolle.
-- **Carrousel de projets** — section épinglée pilotée par le défilement de la page (ou les flèches), sur une courbe de cours qui avance ou recule selon le sens de navigation.
-- **Statuts en cours** — trois vignettes Dev / Finance / Autre dans le hero.
+- **Carrousel de projets** — section épinglée pilotée par le défilement de la page (ou les flèches), sur un diagramme en bâtons qui avance ou recule selon le sens de navigation.
+- **Statuts en cours** — trois vignettes Dev / Finance / Autre dans le hero, chacune avec sa teinte, son pictogramme et une barre d'avancement (valeurs fictives, dans `src/content/site.ts`).
 - **Fond vivant** — grille de papier millimétré et halos en parallaxe sur toute la page, chandeliers décoratifs qui s'impriment au défilement.
 - **Animations de texte** — titres révélés au défilement (`SplitText.vue`), paragraphe de profil qui s'illumine mot par mot, barres de compétences animées.
 - **Micro-interactions** — défilement fluide (Lenis + GSAP ScrollTrigger), curseur en croix façon plateforme de trading, boutons légèrement magnétiques (`v-magnetic`).

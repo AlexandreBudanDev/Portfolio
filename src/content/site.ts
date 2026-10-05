@@ -10,6 +10,13 @@ export const site = {
   socials: [{ label: 'GitHub', href: 'https://github.com/AlexandreBudan' }],
 } as const
 
+/** "Currently working on" tiles of the hero. PLACEHOLDER: progress values are made up. */
+export const statuses = [
+  { id: 'dev', progress: 0.45 },
+  { id: 'finance', progress: 0.3 },
+  { id: 'other', progress: 0.6 },
+] as const
+
 export interface Experience {
   /** Key of the translated texts under `experience.<id>` */
   id: 'azygo' | 'ucly'

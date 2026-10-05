@@ -14,6 +14,9 @@
   /* Market colours: accent doubles as "up", down is used sparingly */
   --color-accent: #46d6a0;
   --color-down: #f0616d;
+  /* Tints of the hero status tiles */
+  --color-dev: #6ea8ff;
+  --color-other: #e6b565;
 
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
 

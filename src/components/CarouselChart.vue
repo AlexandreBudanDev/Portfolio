@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
-// Decorative price curve that pans with the carousel: going right moves
+// Decorative bar chart that pans with the carousel: going right moves
 // forward in time, going left rewinds.
 const props = defineProps<{ progress: number; steps: number }>()
 
-const WINDOW = 90
-const POINTS_PER_STEP = 28
+/** Number of bars visible at once */
+const WINDOW = 46
+const BARS_PER_STEP = 14
 
 const canvas = ref<HTMLCanvasElement | null>(null)
 let draw = () => {}
@@ -30,59 +31,52 @@ onMounted(() => {
   }
   let value = 100
   const series = Array.from(
-    { length: WINDOW + POINTS_PER_STEP * props.steps + 2 },
-    () => (value *= 1 + (random() - 0.44) * 0.035),
+    { length: WINDOW + BARS_PER_STEP * props.steps + 2 },
+    () => (value *= 1 + (random() - 0.45) * 0.09),
   )
   const low = Math.min(...series)
   const high = Math.max(...series)
-  const at = (position: number) => {
-    const index = Math.min(series.length - 2, Math.max(0, Math.floor(position)))
-    return series[index] + (series[index + 1] - series[index]) * (position - index)
-  }
-
   let width = 0
   let height = 0
 
   draw = () => {
-    const offset = Math.min(props.steps, Math.max(0, props.progress)) * POINTS_PER_STEP
+    const offset = Math.min(props.steps, Math.max(0, props.progress)) * BARS_PER_STEP
     const first = Math.floor(offset)
     const shift = offset - first
-    const step = width / (WINDOW - 1)
-    const top = height * 0.3
-    const bottom = height * 0.8
-    const y = (v: number) => bottom - ((v - low) / (high - low)) * (bottom - top)
+    const step = width / WINDOW
+    const barWidth = Math.max(2, step * 0.56)
+    const top = height * 0.32
+    const bottom = height * 0.84
+    const barHeight = (v: number) => 12 + ((v - low) / (high - low)) * (bottom - top - 12)
+    const centre = width / 2
 
     ctx.clearRect(0, 0, width, height)
 
-    const trace = () => {
-      ctx.beginPath()
-      for (let k = 0; k <= WINDOW; k++) {
-        const pointX = (k - shift) * step
-        const pointY = y(series[first + k])
-        if (k) ctx.lineTo(pointX, pointY)
-        else ctx.moveTo(pointX, pointY)
+    // Baseline the bars stand on
+    ctx.fillStyle = 'rgb(255 255 255 / 0.12)'
+    ctx.fillRect(0, Math.round(bottom), width, 1)
+
+    let current = series[first]
+    let closest = Infinity
+    for (let k = 0; k <= WINDOW; k++) {
+      const index = first + k
+      const barX = (k - shift + 0.5) * step
+      const barTop = bottom - barHeight(series[index])
+      // Bars brighten as they approach the centre of the carousel.
+      const proximity = Math.max(0, 1 - Math.abs(barX - centre) / (width * 0.5))
+      const rising = index === 0 || series[index] >= series[index - 1]
+      ctx.fillStyle = rising
+        ? `rgb(70 214 160 / ${0.12 + proximity * 0.5})`
+        : `rgb(240 97 109 / ${0.1 + proximity * 0.4})`
+      ctx.fillRect(barX - barWidth / 2, barTop, barWidth, bottom - barTop)
+
+      if (Math.abs(barX - centre) < closest) {
+        closest = Math.abs(barX - centre)
+        current = series[index]
       }
     }
 
-    trace()
-    ctx.lineTo(width + step, height)
-    ctx.lineTo(-step, height)
-    ctx.closePath()
-    const fill = ctx.createLinearGradient(0, top, 0, height)
-    fill.addColorStop(0, 'rgb(70 214 160 / 0.14)')
-    fill.addColorStop(1, 'rgb(70 214 160 / 0)')
-    ctx.fillStyle = fill
-    ctx.fill()
-
-    trace()
-    ctx.strokeStyle = accent
-    ctx.lineWidth = 1.5
-    ctx.lineJoin = 'round'
-    ctx.stroke()
-
-    // Marker where the curve crosses the centre of the carousel
-    const centre = width / 2
-    const current = at(offset + (WINDOW - 1) / 2)
+    // Marker on the centre of the carousel, with the value of the bar under it
     const centreX = Math.round(centre) + 0.5
     ctx.strokeStyle = 'rgb(255 255 255 / 0.18)'
     ctx.lineWidth = 1
@@ -92,18 +86,14 @@ onMounted(() => {
     ctx.lineTo(centreX, height)
     ctx.stroke()
     ctx.setLineDash([])
-    ctx.fillStyle = accent
-    ctx.beginPath()
-    ctx.arc(centre, y(current), 3.5, 0, Math.PI * 2)
-    ctx.fill()
 
     ctx.font = font
     ctx.textBaseline = 'middle'
     const text = current.toFixed(2)
     const tagWidth = ctx.measureText(text).width + 12
-    ctx.fillStyle = accent
-    // The dot sits behind the centred card, so the quote is shown above it.
+    // The centre bar sits behind the centred card, so the value is shown above it.
     const tagY = height * 0.25
+    ctx.fillStyle = accent
     ctx.fillRect(centre + 10, tagY - 9, tagWidth, 18)
     ctx.fillStyle = ink
     ctx.fillText(text, centre + 16, tagY + 0.5)

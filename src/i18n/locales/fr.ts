@@ -20,12 +20,10 @@ export default {
     chart: 'Indice · base 100 · données illustratives',
     status: {
       live: 'En cours',
-      dev: { label: 'Dev', text: 'Projet de fin d’études pour mon titre RNCP.' },
-      finance: {
-        label: 'Finance',
-        text: 'Les 3 volumes du Calculus de Strang, pour renforcer mon niveau en maths.',
-      },
-      other: { label: 'Autre', text: 'Préparation du TOEIC et du TOEFL.' },
+      progress: 'Avancement',
+      dev: { label: 'Dev', title: 'Titre RNCP 7', detail: 'Projet de fin d’études' },
+      finance: { label: 'Finance', title: 'Calculus · Strang', detail: '3 volumes · maths' },
+      other: { label: 'Autre', title: 'TOEIC & TOEFL', detail: 'Préparation aux examens' },
     },
   },
   about: {
