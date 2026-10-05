@@ -89,29 +89,10 @@
   [data-split]:not([data-played="true"]) .split-piece {
     transform: translateY(110%);
   }
+}
 
-  /* Pointer-following glow, driven by --mx / --my set in JS */
-  .spotlight {
-    position: relative;
-    isolation: isolate;
-  }
-
-  .spotlight::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    opacity: 0;
-    transition: opacity 0.4s;
-    background: radial-gradient(
-      360px circle at var(--mx, 50%) var(--my, 50%),
-      rgb(70 214 160 / 0.1),
-      transparent 60%
-    );
-  }
-
-  .spotlight:hover::before {
-    opacity: 1;
-  }
+/* The custom crosshair takes over from the native pointer */
+html.has-crosshair,
+html.has-crosshair * {
+  cursor: none !important;
 }

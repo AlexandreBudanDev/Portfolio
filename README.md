@@ -20,9 +20,10 @@ npm run dev
 - **Graphique de cours vivant** — courbe générée en Canvas 2D qui « cote » en continu dans le hero, avec réticule et étiquette de prix au survol (données purement décoratives).
 - **Séances de marché en temps réel** — état ouvert / fermé de Paris, Londres, New York et Tokyo, calculé depuis l'heure réelle (jours fériés ignorés).
 - **Bandeau de cotation** — la stack défile comme un ticker, plus vite quand on scrolle.
-- **Projets en tableau de positions** — symbole, description, stack et mini-courbe qui se redessine au survol.
+- **Carrousel de projets** — cartes à glisser (souris, tactile, clavier, flèches) sur une courbe de cours qui avance ou recule selon le sens de navigation.
+- **Fond vivant** — grille de papier millimétré et halos en parallaxe sur toute la page, chandeliers décoratifs qui s'impriment au défilement.
 - **Animations de texte** — titres révélés au défilement (`SplitText.vue`), paragraphe de profil qui s'illumine mot par mot, barres de compétences animées.
-- **Micro-interactions** — défilement fluide (Lenis + GSAP ScrollTrigger), curseur personnalisé, boutons magnétiques (`v-magnetic`), halo qui suit le pointeur.
+- **Micro-interactions** — défilement fluide (Lenis + GSAP ScrollTrigger), curseur en croix façon plateforme de trading, boutons légèrement magnétiques (`v-magnetic`).
 - **Bilingue FR / EN** — vue-i18n, langue détectée puis mémorisée.
 - **Accessibilité** — `prefers-reduced-motion` respecté partout, texte animé doublé pour les lecteurs d'écran, navigation au clavier.
 
@@ -30,10 +31,10 @@ npm run dev
 
 ```
 src/
-├── components/   Composants réutilisables (graphique, séances de marché, curseur, SplitText…)
+├── components/   Composants réutilisables (graphiques, fond, curseur, SplitText…)
 ├── sections/     Les sections de la page, dans l'ordre d'affichage
 ├── directives/   v-reveal et v-magnetic
-├── lib/          Configuration GSAP / Lenis et utilitaires pointeur
+├── lib/          Configuration GSAP / Lenis
 ├── i18n/         Traductions FR et EN
 └── content/      Données du site (identité, expériences, projets, compétences)
 ```

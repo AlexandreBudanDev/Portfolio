@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import Candles from '../components/Candles.vue'
 import SplitText from '../components/SplitText.vue'
 import { site } from '../content/site'
 
@@ -32,6 +33,12 @@ onBeforeUnmount(() => window.clearInterval(timer))
       class="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-[radial-gradient(60%_100%_at_50%_100%,rgb(70_214_160/0.1),transparent)]"
     />
 
+    <Candles
+      seed="contact"
+      :count="34"
+      class="absolute right-0 bottom-24 -z-10 hidden h-64 w-[46vw] opacity-25 [mask-image:linear-gradient(to_right,transparent,black_40%)] lg:block"
+    />
+
     <p v-reveal class="eyebrow">05 — {{ t('contact.label') }}</p>
     <SplitText
       tag="h2"
@@ -42,7 +49,7 @@ onBeforeUnmount(() => window.clearInterval(timer))
 
     <div v-reveal class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
       <a
-        v-magnetic="0.25"
+        v-magnetic
         :href="`mailto:${site.email}`"
         class="rounded-full bg-accent px-6 py-3 text-sm font-medium text-ink transition-colors duration-300 hover:bg-paper"
       >

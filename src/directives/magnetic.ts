@@ -7,9 +7,9 @@ const cleanups = new WeakMap<HTMLElement, () => void>()
 export const vMagnetic: Directive<HTMLElement, number | undefined> = {
   mounted(el, binding) {
     if (!canHover() || prefersReducedMotion()) return
-    const strength = binding.value ?? 0.35
-    const xTo = gsap.quickTo(el, 'x', { duration: 0.8, ease: 'elastic.out(1, 0.4)' })
-    const yTo = gsap.quickTo(el, 'y', { duration: 0.8, ease: 'elastic.out(1, 0.4)' })
+    const strength = binding.value ?? 0.12
+    const xTo = gsap.quickTo(el, 'x', { duration: 0.5, ease: 'power3.out' })
+    const yTo = gsap.quickTo(el, 'y', { duration: 0.5, ease: 'power3.out' })
 
     const onMove = (event: PointerEvent) => {
       const rect = el.getBoundingClientRect()

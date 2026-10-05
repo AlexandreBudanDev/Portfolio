@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
-import { canHover, gsap, prefersReducedMotion } from '../lib/motion'
+import { canHover } from '../lib/motion'
 
-const ring = ref<HTMLElement | null>(null)
+// Trading-style crosshair that replaces the native pointer on mouse devices.
+const cursor = ref<HTMLElement | null>(null)
 const enabled = ref(false)
 const label = ref('')
 const active = ref(false)
@@ -10,36 +11,36 @@ const active = ref(false)
 let cleanup: (() => void) | undefined
 
 onMounted(() => {
-  if (!canHover() || prefersReducedMotion()) return
+  if (!canHover()) return
   enabled.value = true
 
-  // The ring only exists after `enabled` flips, so wire it on the next frame.
+  // The element only exists after `enabled` flips, so wire it on the next frame.
   requestAnimationFrame(() => {
-    const el = ring.value
+    const el = cursor.value
     if (!el) return
-    gsap.set(el, { xPercent: -50, yPercent: -50 })
-    const xTo = gsap.quickTo(el, 'x', { duration: 0.45, ease: 'power3.out' })
-    const yTo = gsap.quickTo(el, 'y', { duration: 0.45, ease: 'power3.out' })
+    const root = document.documentElement
 
     const onMove = (event: PointerEvent) => {
-      xTo(event.clientX)
-      yTo(event.clientY)
+      el.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`
       el.style.opacity = '1'
+      // The native pointer is only hidden once the crosshair is actually tracking.
+      root.classList.add('has-crosshair')
     }
     const onOver = (event: PointerEvent) => {
-      const target = (event.target as Element).closest<HTMLElement>('a, button, [data-cursor]')
-      active.value = !!target
-      label.value = target?.dataset.cursor ?? ''
+      const target = event.target as Element
+      active.value = !!target.closest('a, button')
+      label.value = target.closest<HTMLElement>('[data-cursor]')?.dataset.cursor ?? ''
     }
-    const onOut = () => (el.style.opacity = '0')
+    const onLeave = () => (el.style.opacity = '0')
 
     window.addEventListener('pointermove', onMove, { passive: true })
     document.addEventListener('pointerover', onOver, { passive: true })
-    document.documentElement.addEventListener('pointerleave', onOut)
+    root.addEventListener('pointerleave', onLeave)
     cleanup = () => {
       window.removeEventListener('pointermove', onMove)
       document.removeEventListener('pointerover', onOver)
-      document.documentElement.removeEventListener('pointerleave', onOut)
+      root.removeEventListener('pointerleave', onLeave)
+      root.classList.remove('has-crosshair')
     }
   })
 })
@@ -50,17 +51,43 @@ onBeforeUnmount(() => cleanup?.())
 <template>
   <div
     v-if="enabled"
-    ref="ring"
+    ref="cursor"
     aria-hidden="true"
-    class="pointer-events-none fixed top-0 left-0 z-[70] flex items-center justify-center rounded-full opacity-0 transition-[width,height,background-color,border-color] duration-300 ease-expo"
-    :class="
-      label
-        ? 'size-16 border border-transparent bg-accent text-ink'
-        : active
-          ? 'size-10 border border-accent bg-accent/10'
-          : 'size-5 border border-paper/40'
-    "
+    class="pointer-events-none fixed top-0 left-0 z-[70] opacity-0 mix-blend-difference transition-opacity duration-200"
   >
-    <span v-if="label" class="font-mono text-[0.625rem] font-medium tracking-wider uppercase">{{ label }}</span>
+    <!-- Over a clickable target the cross tightens and turns into an × -->
+    <div
+      class="crosshair transition-transform duration-300 ease-expo"
+      :class="active ? 'scale-75 rotate-45' : ''"
+    />
+    <span
+      class="absolute top-3.5 left-3.5 font-mono text-[0.625rem] tracking-wider whitespace-nowrap text-white uppercase transition-opacity duration-200"
+      :class="label ? 'opacity-100' : 'opacity-0'"
+    >
+      {{ label }}
+    </span>
   </div>
 </template>
+
+<style scoped>
+.crosshair::before,
+.crosshair::after {
+  content: '';
+  position: absolute;
+  background: #fff;
+}
+
+.crosshair::before {
+  top: -0.5px;
+  left: -11px;
+  width: 22px;
+  height: 1px;
+}
+
+.crosshair::after {
+  top: -11px;
+  left: -0.5px;
+  width: 1px;
+  height: 22px;
+}
+</style>

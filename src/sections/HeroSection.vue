@@ -56,14 +56,14 @@ onBeforeUnmount(() => ctx?.revert())
       <p data-hero-fade class="mt-6 max-w-lg leading-relaxed text-paper/70">{{ t('hero.intro') }}</p>
       <div data-hero-fade class="mt-9 flex flex-wrap items-center gap-3">
         <a
-          v-magnetic="0.25"
+          v-magnetic
           href="#experience"
           class="rounded-full bg-paper px-5 py-2.5 text-sm font-medium text-ink transition-colors duration-300 hover:bg-accent"
         >
           {{ t('hero.primary') }}
         </a>
         <a
-          v-magnetic="0.25"
+          v-magnetic
           href="#contact"
           class="rounded-full border border-line px-5 py-2.5 text-sm transition-colors duration-300 hover:border-paper"
         >

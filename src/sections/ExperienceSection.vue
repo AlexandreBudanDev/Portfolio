@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
+import Candles from '../components/Candles.vue'
 import SplitText from '../components/SplitText.vue'
 import { experiences } from '../content/site'
 
@@ -13,6 +14,7 @@ const bullets = ['b1', 'b2', 'b3'] as const
       <div class="md:col-span-3">
         <p v-reveal class="eyebrow">02 — {{ t('experience.label') }}</p>
         <SplitText tag="h2" class="mt-3 block font-display text-4xl md:text-5xl" :text="t('experience.title')" />
+        <Candles seed="experience" :count="16" class="mt-12 hidden h-40 w-full max-w-56 opacity-40 md:block" />
       </div>
 
       <ol class="md:col-span-9 lg:col-span-8">

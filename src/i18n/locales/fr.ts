@@ -72,7 +72,15 @@ export default {
       },
     },
   },
-  work: { label: 'Portefeuille', title: 'Projets', view: 'Ouvrir', symbol: 'Symbole', name: 'Projet', stack: 'Stack' },
+  work: {
+    label: 'Portefeuille',
+    title: 'Projets',
+    open: 'Voir le dépôt',
+    drag: 'Glisser',
+    previous: 'Projet précédent',
+    next: 'Projet suivant',
+    professional: 'Projet professionnel',
+  },
   projects: {
     pea: {
       category: 'Finance quantitative',

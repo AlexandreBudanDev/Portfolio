@@ -74,7 +74,15 @@ const en: typeof fr = {
       },
     },
   },
-  work: { label: 'Portfolio', title: 'Projects', view: 'Open', symbol: 'Symbol', name: 'Project', stack: 'Stack' },
+  work: {
+    label: 'Portfolio',
+    title: 'Projects',
+    open: 'View repository',
+    drag: 'Drag',
+    previous: 'Previous project',
+    next: 'Next project',
+    professional: 'Professional project',
+  },
   projects: {
     pea: {
       category: 'Quantitative finance',

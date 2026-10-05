@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import Candles from '../components/Candles.vue'
 import { gsap, prefersReducedMotion } from '../lib/motion'
 
 const { t } = useI18n()
@@ -36,7 +37,10 @@ onBeforeUnmount(() => ctx?.revert())
 <template>
   <section id="about" class="px-6 py-20 md:px-10 md:py-28">
     <div class="grid gap-8 md:grid-cols-12">
-      <p v-reveal class="eyebrow md:col-span-3">01 — {{ t('about.label') }}</p>
+      <div class="md:col-span-3">
+        <p v-reveal class="eyebrow">01 — {{ t('about.label') }}</p>
+        <Candles seed="profile" :count="16" class="mt-12 hidden h-40 w-full max-w-56 opacity-40 md:block" />
+      </div>
       <div class="md:col-span-9 lg:col-span-8">
         <p ref="paragraph" class="font-display text-2xl leading-snug md:text-4xl">
           <span class="sr-only">{{ t('about.text') }}</span>

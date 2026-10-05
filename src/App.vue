@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 import CustomCursor from './components/CustomCursor.vue'
 import Preloader from './components/Preloader.vue'
 import ScrollProgress from './components/ScrollProgress.vue'
+import SiteBackdrop from './components/SiteBackdrop.vue'
 import SiteHeader from './components/SiteHeader.vue'
 import { initSmoothScroll, lockScroll, ScrollTrigger } from './lib/motion'
 import AboutSection from './sections/AboutSection.vue'
@@ -39,6 +40,7 @@ watch(locale, async () => {
 
 <template>
   <div class="grain">
+    <SiteBackdrop />
     <Preloader @done="onLoaded" />
     <CustomCursor />
     <ScrollProgress />
