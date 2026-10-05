@@ -28,4 +28,10 @@ export function lockScroll(locked: boolean) {
   document.documentElement.style.overflow = locked ? 'hidden' : ''
 }
 
+/** Scrolls the page to a vertical position, through Lenis when it is running. */
+export function scrollToY(top: number) {
+  if (lenis) lenis.scrollTo(top, { duration: 1.1 })
+  else window.scrollTo({ top })
+}
+
 export { gsap, ScrollTrigger }

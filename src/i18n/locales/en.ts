@@ -20,21 +20,19 @@ const en: typeof fr = {
     open: 'Open',
     closed: 'Closed',
     chart: 'Index · base 100 · illustrative data',
+    status: {
+      live: 'In progress',
+      dev: { label: 'Dev', text: 'Final-year project for my RNCP degree.' },
+      finance: {
+        label: 'Finance',
+        text: 'All 3 volumes of Strang’s Calculus, to strengthen my maths.',
+      },
+      other: { label: 'Other', text: 'Preparing for the TOEIC and TOEFL.' },
+    },
   },
   about: {
     label: 'Profile',
     text: 'Full-stack engineer and tech lead with solid experience aligning product vision and delivery. Passionate about market mechanics and quantitative systems, I want to put my engineering background to work in FinTech.',
-    facts: {
-      location: { label: 'Location', value: 'Lyon area, France' },
-      role: { label: 'Current role', value: 'Technical lead — Azygo' },
-      education: {
-        label: 'Education',
-        value: 'Master’s degree, Full-Stack Development Expert, Ynov Lyon (expected 2027, RNCP level 7)',
-      },
-      languages: { label: 'Languages', value: 'French (native) · English (professional, B2 / C1)' },
-      focus: { label: 'Heading', value: 'FinTech, markets, quantitative systems' },
-      offMarket: { label: 'Off-market', value: 'Running, climbing, tennis, piano' },
-    },
   },
   experience: {
     label: 'Track record',
@@ -78,7 +76,6 @@ const en: typeof fr = {
     label: 'Portfolio',
     title: 'Projects',
     open: 'View repository',
-    drag: 'Drag',
     previous: 'Previous project',
     next: 'Next project',
     professional: 'Professional project',

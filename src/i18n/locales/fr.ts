@@ -18,21 +18,19 @@ export default {
     open: 'Ouvert',
     closed: 'Fermé',
     chart: 'Indice · base 100 · données illustratives',
+    status: {
+      live: 'En cours',
+      dev: { label: 'Dev', text: 'Projet de fin d’études pour mon titre RNCP.' },
+      finance: {
+        label: 'Finance',
+        text: 'Les 3 volumes du Calculus de Strang, pour renforcer mon niveau en maths.',
+      },
+      other: { label: 'Autre', text: 'Préparation du TOEIC et du TOEFL.' },
+    },
   },
   about: {
     label: 'Profil',
     text: 'Ingénieur full-stack et lead technique, doté d’une solide expérience dans l’alignement entre vision produit et livraison. Passionné par les mécanismes de marché et les systèmes quantitatifs, je souhaite mettre mon parcours d’ingénieur au service de la FinTech.',
-    facts: {
-      location: { label: 'Localisation', value: 'Lyon et alentours, France' },
-      role: { label: 'Poste actuel', value: 'Responsable technique — Azygo' },
-      education: {
-        label: 'Formation',
-        value: 'Master 2 Expert en développement full-stack, Ynov Lyon (attendu 2027, titre RNCP niveau 7)',
-      },
-      languages: { label: 'Langues', value: 'Français natif · Anglais professionnel (B2 / C1)' },
-      focus: { label: 'Cap', value: 'FinTech, marchés, systèmes quantitatifs' },
-      offMarket: { label: 'Hors marché', value: 'Course à pied, escalade, tennis, piano' },
-    },
   },
   experience: {
     label: 'Track record',
@@ -76,7 +74,6 @@ export default {
     label: 'Portefeuille',
     title: 'Projets',
     open: 'Voir le dépôt',
-    drag: 'Glisser',
     previous: 'Projet précédent',
     next: 'Projet suivant',
     professional: 'Projet professionnel',

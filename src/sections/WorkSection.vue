@@ -4,34 +4,43 @@ import { useI18n } from 'vue-i18n'
 import CarouselChart from '../components/CarouselChart.vue'
 import SplitText from '../components/SplitText.vue'
 import { projects } from '../content/site'
-import { gsap, prefersReducedMotion } from '../lib/motion'
+import { gsap, scrollToY, ScrollTrigger } from '../lib/motion'
 
-const DRAG_THRESHOLD = 6
 const GAP = 32
+/** Scroll distance spent on each card, as a fraction of the viewport height */
+const SCROLL_PER_CARD = 0.8
+/** Share of that distance during which a card rests at the centre */
+const DWELL = 0.4
 
 const { t } = useI18n()
-const viewport = ref<HTMLElement | null>(null)
+const section = ref<HTMLElement | null>(null)
+const firstCard = ref<HTMLElement | null>(null)
 
 const last = projects.length - 1
 /** Fractional index of the card sitting at the centre */
 const progress = ref(0)
 /** Distance in px between two neighbouring cards */
 const slide = ref(0)
-const dragging = ref(false)
 const active = computed(() => Math.min(last, Math.max(0, Math.round(progress.value))))
 
-const state = { value: 0 }
+const ease = gsap.parseEase('power2.inOut')
+let media: gsap.MatchMedia | undefined
+let trigger: ScrollTrigger | undefined
 let resizeObserver: ResizeObserver | undefined
-let drag: { startX: number; startValue: number; lastX: number; lastTime: number; velocity: number } | null = null
+
+/** Maps raw scroll progress (0–1) to a card index that lingers on each card. */
+function settle(raw: number) {
+  const position = raw * last
+  const index = Math.min(last - 1, Math.floor(position))
+  const between = gsap.utils.clamp(0, 1, (position - index - DWELL / 2) / (1 - DWELL))
+  return index + ease(between)
+}
 
 function goTo(index: number) {
-  gsap.to(state, {
-    value: Math.min(last, Math.max(0, index)),
-    duration: prefersReducedMotion() ? 0 : 0.9,
-    ease: 'expo.out',
-    overwrite: true,
-    onUpdate: () => (progress.value = state.value),
-  })
+  const target = Math.min(last, Math.max(0, index))
+  // While pinned, navigating means scrolling the page to that card's position.
+  if (trigger) scrollToY(trigger.start + (target / last) * (trigger.end - trigger.start))
+  else progress.value = target
 }
 
 function cardStyle(index: number) {
@@ -39,81 +48,42 @@ function cardStyle(index: number) {
   const away = Math.min(Math.abs(distance), 1)
   return {
     transform: `translate3d(${distance * slide.value}px, 0, 0) scale(${1 - away * 0.1})`,
-    opacity: 1 - away * 0.6,
+    opacity: 1 - away * 0.65,
   }
-}
-
-function onPointerDown(event: PointerEvent) {
-  if (event.button !== 0) return
-  gsap.killTweensOf(state)
-  drag = {
-    startX: event.clientX,
-    startValue: state.value,
-    lastX: event.clientX,
-    lastTime: event.timeStamp,
-    velocity: 0,
-  }
-}
-
-function onPointerMove(event: PointerEvent) {
-  if (!drag || !slide.value) return
-  const delta = event.clientX - drag.startX
-  if (!dragging.value) {
-    if (Math.abs(delta) < DRAG_THRESHOLD) return
-    dragging.value = true
-    viewport.value?.setPointerCapture(event.pointerId)
-  }
-  const elapsed = event.timeStamp - drag.lastTime
-  if (elapsed > 0) drag.velocity = (event.clientX - drag.lastX) / elapsed
-  drag.lastX = event.clientX
-  drag.lastTime = event.timeStamp
-
-  // Past the first or last card the track resists instead of stopping dead.
-  let value = drag.startValue - delta / slide.value
-  if (value < 0) value *= 0.3
-  if (value > last) value = last + (value - last) * 0.3
-  state.value = value
-  progress.value = value
-}
-
-function onPointerUp() {
-  if (!drag) return
-  const { velocity } = drag
-  const wasDragging = dragging.value
-  drag = null
-  if (!wasDragging) return
-  // Let the click that ends a drag be swallowed before re-enabling clicks.
-  requestAnimationFrame(() => (dragging.value = false))
-  // A flick carries the carousel one card further than where it was released.
-  const flick = Math.abs(velocity) > 0.4 ? -Math.sign(velocity) * 0.5 : 0
-  goTo(Math.round(state.value + flick))
-}
-
-function onClickCapture(event: MouseEvent) {
-  if (!dragging.value) return
-  event.preventDefault()
-  event.stopPropagation()
-}
-
-function onKeydown(event: KeyboardEvent) {
-  if (event.key === 'ArrowRight') goTo(active.value + 1)
-  else if (event.key === 'ArrowLeft') goTo(active.value - 1)
 }
 
 onMounted(() => {
-  const card = viewport.value!.querySelector<HTMLElement>('[data-card]')!
+  const card = firstCard.value!
   resizeObserver = new ResizeObserver(() => (slide.value = card.offsetWidth + GAP))
   resizeObserver.observe(card)
+
+  // The section stays pinned while the page scroll moves through the cards.
+  media = gsap.matchMedia()
+  media.add('(prefers-reduced-motion: no-preference)', () => {
+    trigger = ScrollTrigger.create({
+      trigger: section.value,
+      start: 'top top',
+      end: () => `+=${last * window.innerHeight * SCROLL_PER_CARD}`,
+      pin: true,
+      invalidateOnRefresh: true,
+      onUpdate: (self) => (progress.value = settle(self.progress)),
+    })
+    return () => (trigger = undefined)
+  })
 })
 
 onBeforeUnmount(() => {
   resizeObserver?.disconnect()
-  gsap.killTweensOf(state)
+  media?.revert()
 })
 </script>
 
 <template>
-  <section id="work" class="py-20 md:py-28">
+  <section id="work" ref="section" class="relative flex h-svh min-h-[38rem] flex-col overflow-hidden pt-20 pb-8">
+    <div class="absolute inset-0 -z-10 opacity-60">
+      <CarouselChart :progress="progress" :steps="last" />
+    </div>
+
     <div class="flex items-end justify-between gap-6 px-6 md:px-10">
       <div>
         <p v-reveal class="eyebrow">03 — {{ t('work.label') }}</p>
@@ -124,79 +94,57 @@ onBeforeUnmount(() => {
       </p>
     </div>
 
-    <div v-reveal class="relative mt-10 py-16 md:py-24">
-      <div class="absolute inset-0 -z-10 opacity-70">
-        <CarouselChart :progress="progress" :steps="last" />
-      </div>
-
-      <div
-        ref="viewport"
-        role="group"
-        aria-roledescription="carousel"
-        :aria-label="t('work.title')"
-        tabindex="0"
-        :data-cursor="t('work.drag')"
-        class="grid touch-pan-y justify-items-center overflow-hidden select-none"
-        @pointerdown="onPointerDown"
-        @pointermove="onPointerMove"
-        @pointerup="onPointerUp"
-        @pointercancel="onPointerUp"
-        @click.capture="onClickCapture"
-        @keydown="onKeydown"
-        @dragstart.prevent
+    <div class="grid flex-1 place-items-center" aria-roledescription="carousel" role="group" :aria-label="t('work.title')">
+      <article
+        v-for="(project, index) in projects"
+        :key="project.id"
+        :ref="(el) => index === 0 && (firstCard = el as HTMLElement)"
+        :aria-hidden="index !== active"
+        class="flex w-[min(34rem,84vw)] flex-col rounded-2xl border bg-surface p-6 transition-colors duration-500 [grid-area:1/1] md:p-9"
+        :class="index === active ? 'border-accent/40' : 'border-line'"
+        :style="cardStyle(index)"
+        @click="index !== active && goTo(index)"
       >
-        <article
-          v-for="(project, index) in projects"
-          :key="project.id"
-          data-card
-          :aria-hidden="index !== active"
-          class="flex w-[min(34rem,82vw)] flex-col rounded-2xl border bg-surface/75 p-7 backdrop-blur-md transition-colors duration-500 [grid-area:1/1] md:p-9"
-          :class="index === active ? 'border-accent/40' : 'border-line'"
-          :style="cardStyle(index)"
-          @click="index !== active && goTo(index)"
-        >
-          <div class="flex items-center justify-between font-mono text-xs tracking-wider">
-            <span class="text-accent">{{ project.ticker }}</span>
-            <span class="eyebrow">{{ t(`projects.${project.id}.category`) }}</span>
-          </div>
+        <div class="flex items-center justify-between font-mono text-xs tracking-wider">
+          <span class="text-accent">{{ project.ticker }}</span>
+          <span class="eyebrow">{{ t(`projects.${project.id}.category`) }}</span>
+        </div>
 
-          <h3 class="mt-8 font-display text-4xl md:text-5xl">{{ project.title }}</h3>
-          <p class="mt-4 text-sm leading-relaxed text-paper/65">{{ t(`projects.${project.id}.description`) }}</p>
+        <h3 class="mt-6 font-display text-4xl md:mt-8 md:text-5xl">{{ project.title }}</h3>
+        <p class="mt-4 text-sm leading-relaxed text-paper/65">{{ t(`projects.${project.id}.description`) }}</p>
 
-          <ul class="mt-6 flex flex-wrap gap-1.5">
-            <li
-              v-for="tech in project.stack"
-              :key="tech"
-              class="rounded-full border border-line px-2.5 py-1 font-mono text-[0.6875rem] text-paper/70"
-            >
-              {{ tech }}
-            </li>
-          </ul>
+        <ul class="mt-6 flex flex-wrap gap-1.5">
+          <li
+            v-for="tech in project.stack"
+            :key="tech"
+            class="rounded-full border border-line px-2.5 py-1 font-mono text-[0.6875rem] text-paper/70"
+          >
+            {{ tech }}
+          </li>
+        </ul>
 
-          <div class="mt-8 flex min-h-5 items-center border-t border-line pt-5">
-            <a
-              v-if="project.href"
-              :href="project.href"
-              target="_blank"
-              rel="noreferrer"
-              data-cursor=""
-              :tabindex="index === active ? 0 : -1"
-              class="text-sm text-paper transition-colors duration-300 hover:text-accent"
-            >
-              {{ t('work.open') }} ↗
-            </a>
-            <span v-else class="font-mono text-[0.6875rem] tracking-wider text-mute uppercase">
-              {{ t('work.professional') }}
-            </span>
-          </div>
-        </article>
-      </div>
+        <div class="mt-auto flex items-center border-t border-line pt-5 max-md:mt-6 md:mt-8">
+          <a
+            v-if="project.href"
+            :href="project.href"
+            target="_blank"
+            rel="noreferrer"
+            :tabindex="index === active ? 0 : -1"
+            class="text-sm text-paper transition-colors duration-300 hover:text-accent"
+          >
+            {{ t('work.open') }} ↗
+          </a>
+          <span v-else class="py-0.5 font-mono text-[0.6875rem] tracking-wider text-mute uppercase">
+            {{ t('work.professional') }}
+          </span>
+        </div>
+      </article>
     </div>
 
-    <div class="mt-8 flex items-center justify-center gap-5 px-6">
+    <div class="flex items-center justify-center gap-5 px-6">
       <button
         type="button"
-        class="flex size-10 items-center justify-center rounded-full border border-line transition-colors duration-300 enabled:hover:border-accent enabled:hover:text-accent disabled:opacity-30"
+        class="flex size-10 items-center justify-center rounded-full border border-line bg-ink/60 transition-colors duration-300 enabled:hover:border-accent enabled:hover:text-accent disabled:opacity-30"
         :aria-label="t('work.previous')"
         :disabled="active === 0"
         @click="goTo(active - 1)"
@@ -211,7 +159,7 @@ onBeforeUnmount(() => {
       </div>
       <button
         type="button"
-        class="flex size-10 items-center justify-center rounded-full border border-line transition-colors duration-300 enabled:hover:border-accent enabled:hover:text-accent disabled:opacity-30"
+        class="flex size-10 items-center justify-center rounded-full border border-line bg-ink/60 transition-colors duration-300 enabled:hover:border-accent enabled:hover:text-accent disabled:opacity-30"
         :aria-label="t('work.next')"
         :disabled="active === last"
         @click="goTo(active + 1)"

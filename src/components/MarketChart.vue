@@ -222,6 +222,6 @@ onBeforeUnmount(() => {
   <canvas
     ref="canvas"
     aria-hidden="true"
-    class="absolute inset-0 -z-10 size-full opacity-60 md:opacity-100 md:[mask-image:linear-gradient(to_right,transparent_5%,black_60%)]"
+    class="absolute inset-0 -z-10 size-full opacity-40 md:opacity-100 md:[mask-image:linear-gradient(to_right,transparent_5%,black_60%)]"
   />
 </template>

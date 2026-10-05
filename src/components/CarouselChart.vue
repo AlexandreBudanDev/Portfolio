@@ -48,8 +48,8 @@ onMounted(() => {
     const first = Math.floor(offset)
     const shift = offset - first
     const step = width / (WINDOW - 1)
-    const top = height * 0.14
-    const bottom = height * 0.86
+    const top = height * 0.3
+    const bottom = height * 0.8
     const y = (v: number) => bottom - ((v - low) / (high - low)) * (bottom - top)
 
     ctx.clearRect(0, 0, width, height)
@@ -102,9 +102,11 @@ onMounted(() => {
     const text = current.toFixed(2)
     const tagWidth = ctx.measureText(text).width + 12
     ctx.fillStyle = accent
-    ctx.fillRect(centre + 10, 6, tagWidth, 18)
+    // The dot sits behind the centred card, so the quote is shown above it.
+    const tagY = height * 0.25
+    ctx.fillRect(centre + 10, tagY - 9, tagWidth, 18)
     ctx.fillStyle = ink
-    ctx.fillText(text, centre + 16, 15.5)
+    ctx.fillText(text, centre + 16, tagY + 0.5)
   }
 
   resizeObserver = new ResizeObserver(() => {
@@ -131,6 +133,6 @@ onBeforeUnmount(() => resizeObserver?.disconnect())
   <canvas
     ref="canvas"
     aria-hidden="true"
-    class="size-full [mask-image:linear-gradient(to_right,transparent,black_18%,black_82%,transparent)]"
+    class="size-full"
   />
 </template>
