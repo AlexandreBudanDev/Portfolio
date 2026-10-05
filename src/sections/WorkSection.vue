@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { RouterLink, useRouter } from 'vue-router'
 import CarouselChart from '../components/CarouselChart.vue'
 import SplitText from '../components/SplitText.vue'
 import { projects } from '../content/site'
-import { gsap, scrollToY, ScrollTrigger } from '../lib/motion'
+import { gsap, scrollToTarget, ScrollTrigger } from '../lib/motion'
 
 const GAP = 32
 /** Scroll distance spent on each card, as a fraction of the viewport height */
@@ -13,6 +14,7 @@ const SCROLL_PER_CARD = 0.8
 const DWELL = 0.4
 
 const { t } = useI18n()
+const router = useRouter()
 const section = ref<HTMLElement | null>(null)
 const firstCard = ref<HTMLElement | null>(null)
 
@@ -39,8 +41,14 @@ function settle(raw: number) {
 function goTo(index: number) {
   const target = Math.min(last, Math.max(0, index))
   // While pinned, navigating means scrolling the page to that card's position.
-  if (trigger) scrollToY(trigger.start + (target / last) * (trigger.end - trigger.start))
+  if (trigger) scrollToTarget(trigger.start + (target / last) * (trigger.end - trigger.start))
   else progress.value = target
+}
+
+/** The centred card opens its project page; a side card comes to the centre. */
+function onCardClick(index: number) {
+  if (index === active.value) router.push({ name: 'project', params: { id: projects[index].id } })
+  else goTo(index)
 }
 
 function cardStyle(index: number) {
@@ -100,10 +108,10 @@ onBeforeUnmount(() => {
         :key="project.id"
         :ref="(el) => index === 0 && (firstCard = el as HTMLElement)"
         :aria-hidden="index !== active"
-        class="flex w-[min(34rem,84vw)] flex-col rounded-2xl border bg-surface p-6 transition-colors duration-500 [grid-area:1/1] md:p-9"
-        :class="index === active ? 'border-accent/40' : 'border-line'"
+        class="group flex w-[min(34rem,84vw)] flex-col rounded-2xl border bg-surface p-6 transition-colors duration-500 [grid-area:1/1] md:p-9"
+        :class="index === active ? 'border-accent/40 hover:border-accent' : 'border-line'"
         :style="cardStyle(index)"
-        @click="index !== active && goTo(index)"
+        @click="onCardClick(index)"
       >
         <div class="flex items-center justify-between font-mono text-xs tracking-wider">
           <span class="text-accent">{{ project.ticker }}</span>
@@ -124,19 +132,15 @@ onBeforeUnmount(() => {
         </ul>
 
         <div class="mt-auto flex items-center border-t border-line pt-5 max-md:mt-6 md:mt-8">
-          <a
-            v-if="project.href"
-            :href="project.href"
-            target="_blank"
-            rel="noreferrer"
+          <RouterLink
+            :to="{ name: 'project', params: { id: project.id } }"
             :tabindex="index === active ? 0 : -1"
-            class="text-sm text-paper transition-colors duration-300 hover:text-accent"
+            class="flex w-full items-center justify-between text-sm text-paper transition-colors duration-300 group-hover:text-accent"
+            @click.stop
           >
-            {{ t('work.open') }} ↗
-          </a>
-          <span v-else class="py-0.5 font-mono text-[0.6875rem] tracking-wider text-mute uppercase">
-            {{ t('work.professional') }}
-          </span>
+            {{ t('work.open') }}
+            <span class="transition-transform duration-500 ease-expo group-hover:translate-x-1">→</span>
+          </RouterLink>
         </div>
       </article>
     </div>

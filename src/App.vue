@@ -1,28 +1,24 @@
 <script setup lang="ts">
-import { nextTick, onMounted, ref, watch } from 'vue'
+import { nextTick, onMounted, watch } from 'vue'
+import { RouterView } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import CustomCursor from './components/CustomCursor.vue'
+import PageTransition from './components/PageTransition.vue'
 import Preloader from './components/Preloader.vue'
+import QuickActions from './components/QuickActions.vue'
 import ScrollProgress from './components/ScrollProgress.vue'
 import SiteBackdrop from './components/SiteBackdrop.vue'
 import SiteHeader from './components/SiteHeader.vue'
 import { initSmoothScroll, lockScroll, ScrollTrigger } from './lib/motion'
-import AboutSection from './sections/AboutSection.vue'
-import ContactSection from './sections/ContactSection.vue'
-import ExperienceSection from './sections/ExperienceSection.vue'
-import HeroSection from './sections/HeroSection.vue'
-import SkillsSection from './sections/SkillsSection.vue'
-import TickerTape from './sections/TickerTape.vue'
-import WorkSection from './sections/WorkSection.vue'
+import { appReady } from './lib/state'
 
 const { locale } = useI18n()
-const ready = ref(false)
 
 initSmoothScroll()
 lockScroll(true)
 
 function onLoaded() {
-  ready.value = true
+  appReady.value = true
   lockScroll(false)
 }
 
@@ -46,13 +42,9 @@ watch(locale, async () => {
     <ScrollProgress />
     <SiteHeader />
     <main>
-      <HeroSection :ready="ready" />
-      <TickerTape />
-      <AboutSection />
-      <ExperienceSection />
-      <WorkSection />
-      <SkillsSection />
-      <ContactSection />
+      <RouterView />
     </main>
+    <QuickActions />
+    <PageTransition />
   </div>
 </template>

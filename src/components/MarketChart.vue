@@ -19,6 +19,7 @@ watch(
   (play) => {
     if (play) gsap.to(state, { reveal: 1, duration: 2.4, delay: 0.4, ease: 'power2.inOut' })
   },
+  { immediate: true },
 )
 
 onMounted(() => {

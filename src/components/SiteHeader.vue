@@ -1,23 +1,35 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useRoute, useRouter } from 'vue-router'
 import { site } from '../content/site'
 import { locales, setLocale } from '../i18n'
-import { lockScroll, ScrollTrigger } from '../lib/motion'
+import { lockScroll, scrollToTarget, ScrollTrigger } from '../lib/motion'
 
 const { t, locale } = useI18n()
+const route = useRoute()
+const router = useRouter()
 
 const links = ['about', 'experience', 'work', 'skills', 'contact'] as const
 const hidden = ref(false)
 const menuOpen = ref(false)
 let trigger: ScrollTrigger | undefined
 
+/** Scrolls to a section of the home page, going back to it first if needed. */
+async function navigate(section: string) {
+  menuOpen.value = false
+  // Let the menu release the scroll lock before scrolling.
+  await nextTick()
+  if (route.name === 'home') scrollToTarget(`#${section}`)
+  else router.push({ name: 'home', hash: `#${section}` })
+}
+
 onMounted(() => {
   // Slide the bar away when scrolling down, bring it back when scrolling up.
   trigger = ScrollTrigger.create({
     start: 120,
     end: 'max',
-    onUpdate: (self) => (hidden.value = self.direction === 1),
+    onUpdate: (self) => (hidden.value = self.direction === 1 && self.scroll() > 120),
     onLeaveBack: () => (hidden.value = false),
   })
 })
@@ -33,7 +45,7 @@ onBeforeUnmount(() => trigger?.kill())
     :class="hidden && !menuOpen ? '-translate-y-full' : 'translate-y-0'"
   >
     <div class="relative flex items-center justify-between px-6 py-4 md:px-10">
-      <a v-magnetic href="#top" class="font-display text-2xl italic" :aria-label="site.name">
+      <a v-magnetic href="/#top" class="font-display text-2xl italic" :aria-label="site.name" @click.prevent="navigate('top')">
         {{ site.initials }}<span class="text-accent">.</span>
       </a>
 
@@ -41,7 +53,8 @@ onBeforeUnmount(() => trigger?.kill())
         <a
           v-for="link in links"
           :key="link"
-          :href="`#${link}`"
+          :href="`/#${link}`"
+          @click.prevent="navigate(link)"
           class="rounded-full px-3.5 py-1.5 text-[0.8125rem] text-paper/70 transition-colors duration-300 hover:bg-paper hover:text-ink"
         >
           {{ t(`nav.${link}`) }}
@@ -73,23 +86,23 @@ onBeforeUnmount(() => trigger?.kill())
         </button>
       </div>
     </div>
-
-    <!-- Mobile menu -->
-    <nav
-      class="fixed inset-0 -z-10 flex flex-col justify-center gap-2 bg-ink px-6 transition-[clip-path] duration-700 ease-expo lg:hidden"
-      :class="menuOpen ? '[clip-path:inset(0)]' : 'pointer-events-none [clip-path:inset(0_0_100%_0)]'"
-      :inert="!menuOpen"
-    >
-      <a
-        v-for="(link, index) in links"
-        :key="link"
-        :href="`#${link}`"
-        class="flex items-baseline gap-4 font-display text-4xl"
-        @click="menuOpen = false"
-      >
-        <span class="eyebrow">0{{ index + 1 }}</span>
-        {{ t(`nav.${link}`) }}
-      </a>
-    </nav>
   </header>
+
+  <!-- Mobile menu: kept outside the header, whose transform would otherwise confine a fixed element -->
+  <nav
+    class="fixed inset-0 z-40 flex flex-col justify-center gap-2 bg-ink px-6 transition-[clip-path] duration-700 ease-expo lg:hidden"
+    :class="menuOpen ? '[clip-path:inset(0)]' : 'pointer-events-none [clip-path:inset(0_0_100%_0)]'"
+    :inert="!menuOpen"
+  >
+    <a
+      v-for="(link, index) in links"
+      :key="link"
+      :href="`/#${link}`"
+      @click.prevent="navigate(link)"
+      class="flex items-baseline gap-4 font-display text-4xl"
+    >
+      <span class="eyebrow">0{{ index + 1 }}</span>
+      {{ t(`nav.${link}`) }}
+    </a>
+  </nav>
 </template>

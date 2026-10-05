@@ -7,45 +7,44 @@ import SplitText from '../components/SplitText.vue'
 import StatusTiles from '../components/StatusTiles.vue'
 import { site } from '../content/site'
 import { gsap, prefersReducedMotion } from '../lib/motion'
-
-const props = defineProps<{ ready: boolean }>()
+import { appReady } from '../lib/state'
 
 const { t } = useI18n()
 const section = ref<HTMLElement | null>(null)
 let ctx: gsap.Context | undefined
+
+function enter() {
+  ctx?.add(() => {
+    gsap.to('[data-hero-fade]', {
+      autoAlpha: 1,
+      y: 0,
+      duration: 1.1,
+      ease: 'expo.out',
+      stagger: 0.09,
+      delay: 0.5,
+    })
+  })
+}
 
 onMounted(() => {
   if (prefersReducedMotion()) return
   ctx = gsap.context(() => {
     gsap.set('[data-hero-fade]', { autoAlpha: 0, y: 20 })
   }, section.value!)
+  // Coming back from another page, the preloader is long gone.
+  if (appReady.value) enter()
 })
 
-watch(
-  () => props.ready,
-  (ready) => {
-    if (!ready || !ctx) return
-    ctx.add(() => {
-      gsap.to('[data-hero-fade]', {
-        autoAlpha: 1,
-        y: 0,
-        duration: 1.1,
-        ease: 'expo.out',
-        stagger: 0.09,
-        delay: 0.5,
-      })
-    })
-  },
-)
+watch(appReady, (ready) => ready && enter())
 
 onBeforeUnmount(() => ctx?.revert())
 </script>
 
 <template>
   <section id="top" ref="section" class="relative flex min-h-svh flex-col px-6 pt-20 pb-8 md:px-10">
-    <MarketChart :play="ready" />
+    <MarketChart :play="appReady" />
 
-    <StatusTiles data-hero-fade :play="ready" />
+    <StatusTiles data-hero-fade :play="appReady" />
 
     <div class="flex flex-1 flex-col justify-center py-10 max-md:justify-start">
       <p data-hero-fade class="eyebrow flex items-center gap-3">
@@ -53,7 +52,7 @@ onBeforeUnmount(() => ctx?.revert())
         {{ t('hero.eyebrow') }}
       </p>
       <h1 class="mt-6 font-display text-5xl leading-none tracking-tight md:text-7xl lg:text-[5.5rem]">
-        <SplitText :text="site.name" by="chars" mode="manual" :play="ready" :stagger="0.025" />
+        <SplitText :text="site.name" by="chars" mode="manual" :play="appReady" :stagger="0.025" />
       </h1>
       <p data-hero-fade class="mt-4 font-display text-2xl text-accent italic md:text-3xl">{{ t('hero.role') }}</p>
       <p data-hero-fade class="mt-6 max-w-lg leading-relaxed text-paper/70">{{ t('hero.intro') }}</p>

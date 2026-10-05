@@ -73,27 +73,73 @@ const en: typeof fr = {
   work: {
     label: 'Portfolio',
     title: 'Projects',
-    open: 'View repository',
+    open: 'View project',
     previous: 'Previous project',
     next: 'Next project',
+  },
+  project: {
+    back: 'Back to projects',
+    type: 'Type',
+    status: 'Status',
+    stack: 'Stack',
+    code: 'Source code',
+    personal: 'Personal project',
     professional: 'Professional project',
+    repository: 'View repository',
+    private: 'Private',
+    context: 'Context',
+    approach: 'Approach',
+    outcome: 'Outcome',
+    highlights: 'Highlights',
+    visuals: 'Visuals',
+    placeholder: 'Visual coming soon',
+    next: 'Next project',
   },
   projects: {
     pea: {
       category: 'Quantitative finance',
       description:
         'Asset allocation and decision-support engine for a French PEA account: core / satellite management, multi-period walk-forward calibration and smart rebalancing of deposits.',
+      context:
+        'Running a PEA takes discipline: regular deposits, whole shares only and as few trades as possible. This engine applies a method rather than gut feeling.',
+      approach:
+        'The portfolio is split into two sleeves: a passive core that stays invested and a tactical satellite driven by interchangeable strategies. Parameters are calibrated by walk-forward optimisation over several horizons (1, 2, 3 and 5 years) to limit overfitting.',
+      outcome:
+        'Every day the engine analyses the market, updates the portfolio state and produces the list of orders to execute. Monthly deposits go first to the most underweight positions.',
+      h1: 'Orders computed in whole shares, leftover cash carried over',
+      h2: 'Modular strategies, registered in a central registry',
+      h3: 'Atomic writes of the state and the order log',
     },
     nexus: {
       category: 'Desktop app',
       description:
         'Widget-based desktop dashboard (calendar, mail, memos, to-dos, AI assistant), built with Tauri and Vue.',
+      context:
+        'Calendar, mail, notes and to-dos live in separate apps. Nexus Desk brings them together in a single desktop dashboard.',
+      approach:
+        'A desktop application built with Tauri and Vue 3: each feature is an independent widget and state is managed with Pinia.',
+      outcome: 'Project under development.',
+      h1: 'Independent widgets: calendar, mail, memos, to-dos, AI assistant',
+      h2: 'Customisable theme',
+      h3: 'Starts automatically with the system',
     },
     azygo: {
       category: 'Product · CRM',
       description:
         'Custom CRM and brand identity redesign: user journeys, Figma prototypes, Vue.js interfaces and Laravel APIs.',
+      context:
+        'At Azygo I lead the creative and product initiative: the brand identity redesign and the development of a custom CRM.',
+      approach:
+        'User journeys and interactive prototypes are designed in Figma, then built as responsive Vue.js interfaces and Laravel APIs, on Docker environments.',
+      outcome: 'Project in progress.',
+      h1: 'Coordination of cross-functional work',
+      h2: 'End-to-end user journey design',
+      h3: 'Containerised environments with Docker',
     },
+  },
+  quick: {
+    title: 'Quick actions',
+    cv: { label: 'Download my CV', hint: 'PDF · French version' },
   },
   skills: {
     label: 'Allocation',

@@ -21,6 +21,9 @@ npm run dev
 - **Séances de marché en temps réel** — état ouvert / fermé de Paris, Londres, New York et Tokyo, calculé depuis l'heure réelle (jours fériés ignorés).
 - **Bandeau de cotation** — la stack défile comme un ticker, plus vite quand on scrolle.
 - **Carrousel de projets** — section épinglée pilotée par le défilement de la page (ou les flèches), sur un graphique façon plateforme de trading (chandeliers, moyenne mobile, volumes) qui avance ou recule selon le sens de navigation.
+- **Pages projet** — un gabarit unique (`src/pages/ProjectPage.vue`) alimenté par les données, ouvert depuis le carrousel.
+- **Transition de page** — des barres montent comme un histogramme pour couvrir l'écran, la page change derrière, puis elles se retirent.
+- **Actions rapides** — bouton flottant en bas à droite (téléchargement du CV pour l'instant).
 - **Statuts en cours** — trois vignettes Dev / Finance / Autre dans le hero, chacune avec sa teinte, son pictogramme et une barre d'avancement (valeurs fictives, dans `src/content/site.ts`).
 - **Fond vivant** — grille de papier millimétré et halos en parallaxe sur toute la page, chandeliers décoratifs qui s'impriment au défilement.
 - **Animations de texte** — titres révélés au défilement (`SplitText.vue`), paragraphe de profil qui s'illumine mot par mot, barres de compétences animées.
@@ -32,6 +35,7 @@ npm run dev
 
 ```
 src/
+├── pages/        Accueil et gabarit de page projet (vue-router)
 ├── components/   Composants réutilisables (graphiques, fond, curseur, SplitText…)
 ├── sections/     Les sections de la page, dans l'ordre d'affichage
 ├── directives/   v-reveal et v-magnetic
@@ -42,7 +46,15 @@ src/
 
 ## Modifier le contenu
 
-- `src/content/site.ts` — identité, e-mail, expériences, projets, compétences, places de marché.
+- `src/content/site.ts` — identité, e-mail, expériences, projets, compétences, statuts, actions rapides, places de marché.
 - `src/i18n/locales/fr.ts` et `en.ts` — tous les textes.
 
+**Ajouter un projet** : une entrée dans `projects` (`site.ts`) et ses textes sous `projects.<id>` dans les deux fichiers de langue. Sa carte et sa page `/projects/<id>` sont créées automatiquement.
+
+**Ajouter une action rapide** : une entrée dans `quickActions` (`site.ts`), son icône dans `QuickActions.vue` et son libellé sous `quick.<id>`.
+
 Les couleurs et polices sont des variables dans le bloc `@theme` de `src/style.css`.
+
+## Déploiement
+
+Le site utilise des URL propres (`/projects/pea`). Sur un hébergement statique comme GitHub Pages, il faudra servir `index.html` pour ces chemins (copie en `404.html`) et régler `base` dans `vite.config.ts`.

@@ -35,7 +35,9 @@ export interface Project {
   /** Short exchange-style symbol shown in the holdings table */
   ticker: string
   title: string
+  kind: 'personal' | 'professional'
   stack: string[]
+  /** Public repository, when there is one */
   href?: string
 }
 
@@ -44,6 +46,7 @@ export const projects: Project[] = [
     id: 'pea',
     ticker: 'PEA',
     title: 'PEA Engine',
+    kind: 'personal',
     stack: ['Python', 'pandas', 'NumPy', 'Docker'],
     href: 'https://github.com/AlexandreBudan/PEA-management',
   },
@@ -51,11 +54,17 @@ export const projects: Project[] = [
     id: 'nexus',
     ticker: 'NXS',
     title: 'Nexus Desk',
+    kind: 'personal',
     stack: ['Tauri', 'Vue 3', 'TypeScript', 'Pinia'],
     href: 'https://github.com/AlexandreBudan/nexus-desk',
   },
-  { id: 'azygo', ticker: 'AZG', title: 'Azygo CRM', stack: ['Vue.js', 'Laravel', 'Docker', 'Figma'] },
+  { id: 'azygo', ticker: 'AZG', title: 'Azygo CRM', kind: 'professional', stack: ['Vue.js', 'Laravel', 'Docker', 'Figma'] },
 ]
+
+/** Entries of the quick-actions menu. Files are relative to `public/`. */
+export const quickActions = [
+  { id: 'cv', file: 'assets/Version Française.pdf', download: 'CV-Alexandre-Budan.pdf' },
+] as const
 
 export const tape = [
   'Vue.js',

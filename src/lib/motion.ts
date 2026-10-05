@@ -28,10 +28,20 @@ export function lockScroll(locked: boolean) {
   document.documentElement.style.overflow = locked ? 'hidden' : ''
 }
 
-/** Scrolls the page to a vertical position, through Lenis when it is running. */
-export function scrollToY(top: number) {
-  if (lenis) lenis.scrollTo(top, { duration: 1.1 })
-  else window.scrollTo({ top })
+/** Scrolls the page to a position or a selector, through Lenis when it is running. */
+export function scrollToTarget(target: number | string) {
+  if (lenis) lenis.scrollTo(target, { duration: 1.1 })
+  else if (typeof target === 'number') window.scrollTo({ top: target })
+  else document.querySelector(target)?.scrollIntoView()
+}
+
+/** Same, without animation and even while scrolling is locked (page changes). */
+export function jumpTo(target: number | string) {
+  if (lenis) {
+    lenis.resize()
+    lenis.scrollTo(target, { immediate: true, force: true })
+  } else if (typeof target === 'number') window.scrollTo({ top: target })
+  else document.querySelector(target)?.scrollIntoView()
 }
 
 export { gsap, ScrollTrigger }

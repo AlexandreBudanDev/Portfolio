@@ -7,6 +7,11 @@ import App from './App.vue'
 import { vMagnetic } from './directives/magnetic'
 import { vReveal } from './directives/reveal'
 import { i18n } from './i18n'
+import { router } from './router'
 import './style.css'
 
-createApp(App).use(i18n).directive('magnetic', vMagnetic).directive('reveal', vReveal).mount('#app')
+const app = createApp(App).use(i18n).use(router).directive('magnetic', vMagnetic).directive('reveal', vReveal)
+
+// Mount once the first route is resolved, so scroll-based measurements made
+// on mount see the real page rather than an empty shell.
+router.isReady().then(() => app.mount('#app'))

@@ -71,27 +71,73 @@ export default {
   work: {
     label: 'Portefeuille',
     title: 'Projets',
-    open: 'Voir le dépôt',
+    open: 'Voir le projet',
     previous: 'Projet précédent',
     next: 'Projet suivant',
+  },
+  project: {
+    back: 'Retour aux projets',
+    type: 'Type',
+    status: 'Statut',
+    stack: 'Stack',
+    code: 'Code source',
+    personal: 'Projet personnel',
     professional: 'Projet professionnel',
+    repository: 'Voir le dépôt',
+    private: 'Privé',
+    context: 'Contexte',
+    approach: 'Approche',
+    outcome: 'Résultat',
+    highlights: 'Points clés',
+    visuals: 'Visuels',
+    placeholder: 'Visuel à venir',
+    next: 'Projet suivant',
   },
   projects: {
     pea: {
       category: 'Finance quantitative',
       description:
         'Moteur d’allocation d’actifs et d’aide à la décision pour un PEA : gestion cœur / satellite, calibration walk-forward multi-périodes et rééquilibrage intelligent des versements.',
+      context:
+        'Gérer un PEA demande de la discipline : des versements réguliers, des parts entières uniquement et des arbitrages à limiter. Ce moteur applique une méthode plutôt que des intuitions.',
+      approach:
+        'Le portefeuille est séparé en deux poches : un cœur passif investi en continu et un satellite tactique piloté par des stratégies interchangeables. Les paramètres sont calibrés par optimisation walk-forward sur plusieurs horizons (1, 2, 3 et 5 ans) pour limiter le surapprentissage.',
+      outcome:
+        'Chaque jour, le moteur analyse le marché, met à jour l’état du portefeuille et produit le journal des ordres à exécuter. Les versements mensuels sont orientés vers les lignes les plus sous-pondérées.',
+      h1: 'Ordres calculés en parts entières, reliquat de trésorerie conservé',
+      h2: 'Stratégies modulaires, enregistrées dans un registre central',
+      h3: 'Écritures atomiques de l’état et du journal d’ordres',
     },
     nexus: {
       category: 'Application de bureau',
       description:
         'Tableau de bord de bureau à widgets (agenda, mails, mémos, tâches, assistant IA), construit avec Tauri et Vue.',
+      context:
+        'Agenda, mails, notes et tâches vivent dans des applications séparées. Nexus Desk les réunit dans un tableau de bord de bureau unique.',
+      approach:
+        'Une application de bureau construite avec Tauri et Vue 3 : chaque fonction est un widget indépendant et l’état est géré avec Pinia.',
+      outcome: 'Projet en cours de développement.',
+      h1: 'Widgets indépendants : agenda, mails, mémos, tâches, assistant IA',
+      h2: 'Thème personnalisable',
+      h3: 'Lancement automatique au démarrage du système',
     },
     azygo: {
       category: 'Produit · CRM',
       description:
         'CRM sur mesure et refonte de l’identité de marque : parcours utilisateur, prototypes Figma, interfaces Vue.js et API Laravel.',
+      context:
+        'Chez Azygo, je dirige l’initiative créative et produit : la refonte de l’identité de marque et le développement d’un CRM sur mesure.',
+      approach:
+        'Les parcours utilisateur et les prototypes interactifs sont conçus dans Figma, puis réalisés avec des interfaces adaptatives en Vue.js et des API Laravel, sur des environnements Docker.',
+      outcome: 'Projet en cours.',
+      h1: 'Coordination des efforts interfonctionnels',
+      h2: 'Conception des parcours utilisateur de bout en bout',
+      h3: 'Environnements conteneurisés avec Docker',
     },
+  },
+  quick: {
+    title: 'Actions rapides',
+    cv: { label: 'Télécharger mon CV', hint: 'PDF · version française' },
   },
   skills: {
     label: 'Allocation',
