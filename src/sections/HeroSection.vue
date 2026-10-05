@@ -42,12 +42,12 @@ onBeforeUnmount(() => ctx?.revert())
 </script>
 
 <template>
-  <section id="top" ref="section" class="relative flex min-h-svh flex-col px-6 pt-28 pb-8 md:px-10">
+  <section id="top" ref="section" class="relative flex min-h-svh flex-col px-6 pt-20 pb-8 md:px-10">
     <MarketChart :play="ready" />
 
-    <div class="flex flex-1 flex-col justify-center pb-10 max-md:justify-start max-md:pt-6">
-      <StatusTiles data-hero-fade :play="ready" class="mb-10" />
+    <StatusTiles data-hero-fade :play="ready" />
 
+    <div class="flex flex-1 flex-col justify-center py-10 max-md:justify-start">
       <p data-hero-fade class="eyebrow flex items-center gap-3">
         <span class="size-1.5 animate-pulse-dot rounded-full bg-accent" />
         {{ t('hero.eyebrow') }}

@@ -27,11 +27,11 @@ const themes = {
 </script>
 
 <template>
-  <ul class="mx-auto grid w-full max-w-xl grid-cols-3 gap-2 sm:gap-2.5">
+  <ul class="mx-auto grid w-full max-w-[31rem] grid-cols-3 gap-3 sm:gap-6">
     <li
       v-for="(status, index) in statuses"
       :key="status.id"
-      class="tile relative flex flex-col justify-between gap-3 overflow-hidden rounded-xl border p-2.5 sm:aspect-square sm:p-3.5"
+      class="tile relative flex flex-col justify-between gap-3 overflow-hidden rounded-xl border p-2.5 sm:aspect-square sm:p-3"
       :style="{ '--tint': themes[status.id].tint }"
     >
       <svg
@@ -42,7 +42,7 @@ const themes = {
         stroke-linecap="round"
         stroke-linejoin="round"
         aria-hidden="true"
-        class="watermark absolute top-7 right-1.5 size-10 sm:top-9 sm:right-3 sm:size-16"
+        class="watermark absolute top-7 right-1.5 size-10 sm:top-8 sm:right-2.5 sm:size-12"
       >
         <path v-for="path in themes[status.id].icon" :key="path" :d="path" />
       </svg>
@@ -56,11 +56,11 @@ const themes = {
       </p>
 
       <div class="relative">
-        <p class="font-display text-base leading-tight sm:text-xl">{{ t(`hero.status.${status.id}.title`) }}</p>
-        <p class="mt-1 text-[0.6875rem] leading-snug text-paper/60 max-sm:hidden">{{ t(`hero.status.${status.id}.detail`) }}</p>
+        <p class="font-display text-base leading-tight sm:text-lg">{{ t(`hero.status.${status.id}.title`) }}</p>
+        <p class="mt-0.5 truncate text-[0.625rem] leading-snug text-paper/60 max-sm:hidden">{{ t(`hero.status.${status.id}.detail`) }}</p>
 
         <div
-          class="mt-2 sm:mt-3"
+          class="mt-2"
           role="progressbar"
           :aria-label="t('hero.status.progress')"
           :aria-valuenow="Math.round(status.progress * 100)"
