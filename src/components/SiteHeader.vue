@@ -32,12 +32,12 @@ onBeforeUnmount(() => trigger?.kill())
     class="fixed inset-x-0 top-0 z-50 transition-transform duration-500 ease-expo"
     :class="hidden && !menuOpen ? '-translate-y-full' : 'translate-y-0'"
   >
-    <div class="flex items-center justify-between px-6 py-4 md:px-10">
+    <div class="relative flex items-center justify-between px-6 py-4 md:px-10">
       <a v-magnetic href="#top" class="font-display text-2xl italic" :aria-label="site.name">
         {{ site.initials }}<span class="text-accent">.</span>
       </a>
 
-      <nav class="hidden items-center gap-0.5 rounded-full border border-line bg-ink/60 p-1 backdrop-blur-xl lg:flex">
+      <nav class="absolute left-1/2 hidden -translate-x-1/2 items-center gap-0.5 rounded-full border border-line bg-ink/60 p-1 backdrop-blur-xl lg:flex">
         <a
           v-for="link in links"
           :key="link"

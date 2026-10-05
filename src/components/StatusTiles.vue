@@ -27,11 +27,11 @@ const themes = {
 </script>
 
 <template>
-  <ul class="mx-auto grid w-full max-w-[31rem] grid-cols-3 gap-3 sm:gap-6">
+  <ul class="mx-auto grid w-full grid-cols-3 gap-3 sm:flex sm:justify-center sm:gap-10 lg:gap-20">
     <li
       v-for="(status, index) in statuses"
       :key="status.id"
-      class="tile relative flex flex-col justify-between gap-3 overflow-hidden rounded-xl border p-2.5 sm:aspect-square sm:p-3"
+      class="tile relative flex flex-col justify-between gap-3 overflow-hidden rounded-xl border p-2.5 sm:aspect-square sm:w-[9.375rem] sm:shrink-0 sm:p-3"
       :style="{ '--tint': themes[status.id].tint }"
     >
       <svg
