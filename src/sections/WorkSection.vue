@@ -108,8 +108,12 @@ onBeforeUnmount(() => {
         :key="project.id"
         :ref="(el) => index === 0 && (firstCard = el as HTMLElement)"
         :aria-hidden="index !== active"
-        class="group flex w-[min(34rem,84vw)] flex-col rounded-2xl border bg-surface p-6 transition-colors duration-500 [grid-area:1/1] md:p-9"
-        :class="index === active ? 'border-accent/40 hover:border-accent' : 'border-line'"
+        class="group flex w-[min(34rem,84vw)] flex-col rounded-2xl border bg-surface p-6 transition-[border-color,box-shadow] duration-500 [grid-area:1/1] md:p-9"
+        :class="
+          index === active
+            ? 'border-accent/40 hover:border-accent hover:shadow-[0_0_0_1px_rgb(70_214_160/0.35),0_0_2.5rem_rgb(70_214_160/0.25)]'
+            : 'cursor-pointer border-line hover:border-accent/50 hover:shadow-[0_0_2rem_rgb(70_214_160/0.2)]'
+        "
         :style="cardStyle(index)"
         @click="onCardClick(index)"
       >
