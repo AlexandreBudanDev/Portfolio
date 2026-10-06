@@ -23,9 +23,24 @@ const en: typeof fr = {
     status: {
       live: 'In progress',
       progress: 'Progress',
-      dev: { label: 'Dev', title: 'RNCP level 7', detail: 'Final-year project' },
-      finance: { label: 'Finance', title: 'Calculus · Strang', detail: '3 volumes · maths' },
-      other: { label: 'Other', title: 'TOEIC & TOEFL', detail: 'Exam preparation' },
+      dev: {
+        label: 'Dev',
+        title: 'RNCP level 7',
+        detail: 'Final-year project',
+        note: 'I am working towards an RNCP level 7 qualification, validated by a final-year project taken from design to production.',
+      },
+      finance: {
+        label: 'Finance',
+        title: 'Calculus · Strang',
+        detail: '3 volumes · maths',
+        note: 'I am rebuilding the mathematical foundations of quantitative finance by working through the three volumes of Gilbert Strang’s Calculus.',
+      },
+      other: {
+        label: 'Other',
+        title: 'TOEIC & TOEFL',
+        detail: 'Exam preparation',
+        note: 'I am preparing for the TOEIC and TOEFL to certify my professional and academic English.',
+      },
     },
   },
   about: {

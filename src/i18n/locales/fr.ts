@@ -21,9 +21,24 @@ export default {
     status: {
       live: 'En cours',
       progress: 'Avancement',
-      dev: { label: 'Dev', title: 'Titre RNCP 7', detail: 'Projet de fin d’études' },
-      finance: { label: 'Finance', title: 'Calculus · Strang', detail: '3 volumes · maths' },
-      other: { label: 'Autre', title: 'TOEIC & TOEFL', detail: 'Préparation aux examens' },
+      dev: {
+        label: 'Dev',
+        title: 'Titre RNCP 7',
+        detail: 'Projet de fin d’études',
+        note: 'Je prépare un titre RNCP de niveau 7, validé par un projet de fin d’études mené de la conception à la mise en production.',
+      },
+      finance: {
+        label: 'Finance',
+        title: 'Calculus · Strang',
+        detail: '3 volumes · maths',
+        note: 'Je reprends les bases mathématiques de la finance quantitative en travaillant les trois volumes du Calculus de Gilbert Strang.',
+      },
+      other: {
+        label: 'Autre',
+        title: 'TOEIC & TOEFL',
+        detail: 'Préparation aux examens',
+        note: 'Je prépare le TOEIC et le TOEFL pour certifier mon niveau d’anglais professionnel et académique.',
+      },
     },
   },
   about: {

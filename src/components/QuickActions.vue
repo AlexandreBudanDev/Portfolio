@@ -35,15 +35,16 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
+  <!-- The wrapper lets clicks through: only the menu and its button catch them -->
   <div
     ref="root"
-    class="fixed right-4 bottom-4 z-[56] flex flex-col items-end gap-2 transition-[opacity,translate] duration-700 ease-expo md:right-6 md:bottom-6"
-    :class="appReady ? 'opacity-100' : 'pointer-events-none translate-y-4 opacity-0'"
+    class="pointer-events-none fixed right-4 bottom-4 z-[56] flex flex-col items-end gap-2 transition-[opacity,translate] duration-700 ease-expo md:right-6 md:bottom-6"
+    :class="appReady ? 'opacity-100' : 'translate-y-4 opacity-0'"
   >
     <div
       id="quick-actions"
       class="w-64 origin-bottom-right rounded-xl border border-line bg-surface/95 p-1.5 shadow-2xl shadow-black/50 backdrop-blur-md transition-[opacity,scale] duration-300 ease-expo"
-      :class="open ? 'scale-100 opacity-100' : 'pointer-events-none scale-95 opacity-0'"
+      :class="open ? 'pointer-events-auto scale-100 opacity-100' : 'scale-95 opacity-0'"
       :inert="!open"
     >
       <p class="eyebrow px-2.5 pt-2 pb-1.5">{{ t('quick.title') }}</p>
@@ -85,7 +86,7 @@ onBeforeUnmount(() => {
     <button
       type="button"
       class="flex size-11 items-center justify-center rounded-xl border bg-surface/90 backdrop-blur-md transition-colors duration-300 hover:border-accent hover:text-accent"
-      :class="open ? 'border-accent text-accent' : 'border-line'"
+      :class="[open ? 'border-accent text-accent' : 'border-line', appReady && 'pointer-events-auto']"
       :aria-label="t('quick.title')"
       :aria-expanded="open"
       aria-controls="quick-actions"
