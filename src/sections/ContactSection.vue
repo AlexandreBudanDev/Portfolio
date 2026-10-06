@@ -63,8 +63,9 @@ onBeforeUnmount(() => window.clearInterval(timer))
       </a>
     </div>
 
+    <!-- Right padding keeps the links clear of the fixed quick-actions button -->
     <footer
-      class="mt-24 flex flex-col gap-4 border-t border-line py-6 font-mono text-[0.6875rem] tracking-wider text-mute sm:flex-row sm:items-center sm:justify-between"
+      class="mt-24 flex flex-col gap-4 border-t border-line py-6 font-mono text-[0.6875rem] tracking-wider text-mute sm:flex-row sm:items-center sm:justify-between sm:pr-14"
     >
       <p>© {{ now.getFullYear() }} {{ site.name }}</p>
       <p>
