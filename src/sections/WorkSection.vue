@@ -117,8 +117,17 @@ onBeforeUnmount(() => {
         :style="cardStyle(index)"
         @click="onCardClick(index)"
       >
-        <div class="flex items-center justify-between font-mono text-xs tracking-wider">
-          <span class="text-accent">{{ project.ticker }}</span>
+        <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs tracking-wider">
+          <div class="flex items-center gap-3">
+            <span class="text-accent">{{ project.ticker }}</span>
+            <span
+              v-if="project.status === 'in_progress'"
+              class="inline-flex items-center gap-1.5 rounded-full border border-accent/35 bg-accent/10 px-2 py-0.5 text-[0.625rem] tracking-wider text-accent uppercase"
+            >
+              <span class="size-1.5 animate-pulse-dot rounded-full bg-accent" />
+              {{ t('project.statuses.in_progress') }}
+            </span>
+          </div>
           <span class="eyebrow">{{ t(`projects.${project.id}.category`) }}</span>
         </div>
 

@@ -7,7 +7,10 @@ export const site = {
   ticker: 'ABUD',
   email: 'alexandrebudan@outlook.com',
   timeZone: 'Europe/Paris',
-  socials: [{ label: 'GitHub', href: 'https://github.com/AlexandreBudan' }],
+  socials: [
+    { label: 'GitHub', href: 'https://github.com/AlexandreBudanDev' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/alexandre-budan/' },
+  ],
 } as const
 
 /** "Currently working on" tiles of the hero. PLACEHOLDER: progress values are made up. */
@@ -31,11 +34,12 @@ export const experiences: Experience[] = [
 
 export interface Project {
   /** Key of the translated texts under `projects.<id>` */
-  id: 'pea' | 'nexus' | 'azygo'
+  id: 'novapulse' | 'pea' | 'journal' | 'bot' | 'vps1' | 'nexus' | 'azygo'
   /** Short exchange-style symbol shown in the holdings table */
   ticker: string
   title: string
-  kind: 'personal' | 'professional'
+  kind: 'academic' | 'personal' | 'professional'
+  status: 'in_progress' | 'active'
   stack: string[]
   /** Public repository, when there is one */
   href?: string
@@ -43,27 +47,72 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: 'novapulse',
+    ticker: 'NVP',
+    title: 'NovaPulse',
+    kind: 'academic',
+    status: 'in_progress',
+    stack: ['Symfony 7.4', 'API Platform', 'Vue 3', 'TypeScript', 'PostgreSQL', 'Redis', 'Docker'],
+  },
+  {
     id: 'pea',
     ticker: 'PEA',
     title: 'PEA Engine',
     kind: 'personal',
+    status: 'active',
     stack: ['Python', 'pandas', 'NumPy', 'Docker'],
     href: 'https://github.com/AlexandreBudan/PEA-management',
+  },
+  {
+    id: 'journal',
+    ticker: 'TRJ',
+    title: 'Journal de trading',
+    kind: 'personal',
+    status: 'in_progress',
+    stack: ['Nuxt 4', 'Fastify 5', 'PostgreSQL', 'Drizzle', 'Docker', 'Caddy'],
+    href: 'https://github.com/AlexandreBudanDev/journal-trading',
+  },
+  {
+    id: 'bot',
+    ticker: 'BOT',
+    title: 'Bot Trading News',
+    kind: 'personal',
+    status: 'in_progress',
+    stack: ['TypeScript', 'Node.js', 'discord.js', 'Zod', 'Docker'],
+  },
+  {
+    id: 'vps1',
+    ticker: 'VPS',
+    title: 'infra-vps1',
+    kind: 'personal',
+    status: 'in_progress',
+    stack: ['OpenTofu', 'Docker', 'Caddy', 'Tailscale', 'CrowdSec', 'restic'],
+    href: 'https://github.com/AlexandreBudanDev/infra-vps1',
   },
   {
     id: 'nexus',
     ticker: 'NXS',
     title: 'Nexus Desk',
     kind: 'personal',
+    status: 'in_progress',
     stack: ['Tauri', 'Vue 3', 'TypeScript', 'Pinia'],
-    href: 'https://github.com/AlexandreBudan/nexus-desk',
+    href: 'https://github.com/AlexandreBudanDev/nexus-desk',
   },
-  { id: 'azygo', ticker: 'AZG', title: 'Azygo CRM', kind: 'professional', stack: ['Vue.js', 'Laravel', 'Docker', 'Figma'] },
+  {
+    id: 'azygo',
+    ticker: 'AZG',
+    title: 'Azygo CRM',
+    kind: 'professional',
+    status: 'in_progress',
+    stack: ['Vue.js', 'Laravel', 'Docker', 'Figma'],
+  },
 ]
 
 /** Entries of the quick-actions menu. Files are relative to `public/`. */
 export const quickActions = [
-  { id: 'cv', file: 'assets/Version Française.pdf', download: 'CV-Alexandre-Budan.pdf' },
+  { id: 'cvFr', file: 'assets/CV-fr.pdf', download: 'CV-Alexandre-Budan-FR.pdf' },
+  { id: 'cvEn', file: 'assets/CV-en.pdf', download: 'CV-Alexandre-Budan-EN.pdf' },
+  { id: 'cvUsUk', file: 'assets/CV-us_uk.pdf', download: 'CV-Alexandre-Budan-US-UK.pdf' },
 ] as const
 
 export const tape = [

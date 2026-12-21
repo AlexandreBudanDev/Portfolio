@@ -51,6 +51,18 @@ const highlights = ['h1', 'h2', 'h3'] as const
           <dd class="text-right text-paper/85">{{ t(`project.${project.kind}`) }}</dd>
         </div>
         <div class="flex items-baseline justify-between gap-6 border-b border-line py-3">
+          <dt class="eyebrow">{{ t('project.status') }}</dt>
+          <dd class="flex items-center justify-end gap-2 text-right text-paper/85">
+            <span
+              v-if="project.status === 'in_progress'"
+              class="size-1.5 animate-pulse-dot rounded-full bg-accent"
+            />
+            <span :class="project.status === 'in_progress' && 'text-accent'">
+              {{ t(`project.statuses.${project.status}`) }}
+            </span>
+          </dd>
+        </div>
+        <div class="flex items-baseline justify-between gap-6 border-b border-line py-3">
           <dt class="eyebrow">{{ t('project.stack') }}</dt>
           <dd class="text-right text-paper/85">{{ project.stack.join(' · ') }}</dd>
         </div>

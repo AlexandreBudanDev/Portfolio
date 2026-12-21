@@ -97,8 +97,14 @@ export default {
   project: {
     back: 'Retour aux projets',
     type: 'Type',
+    status: 'Statut',
+    statuses: {
+      in_progress: 'En cours',
+      active: 'Actif',
+    },
     stack: 'Stack',
     code: 'Code source',
+    academic: 'Projet RNCP 7',
     personal: 'Projet personnel',
     professional: 'Projet professionnel',
     repository: 'Voir le dépôt',
@@ -112,6 +118,20 @@ export default {
     next: 'Projet suivant',
   },
   projects: {
+    novapulse: {
+      category: 'FinTech · SaaS · RNCP 7',
+      description:
+        'Plateforme SaaS de gestion de patrimoine multi-rôles (client, conseiller, administrateur), développée comme projet de fin d’études RNCP niveau 7.',
+      context:
+        'Projet de fin d’études répondant à un cahier des charges complet pour un cabinet de gestion de patrimoine (8 conseillers, 450 clients, 85 M€ d’encours) souhaitant remplacer ses classeurs Excel par une plateforme sécurisée et traçable.',
+      approach:
+        'Architecture multi-dépôts séparant une API Symfony 7.4 / API Platform (couches Domaine, Application, Infrastructure, Exposition), des workers asynchrones Messenger/Redis et une interface Vue 3 / TypeScript / ECharts. Les règles métier interdisent les flottants (Value Object Money et bcmath) et isolent tout appel externe hors du cycle HTTP.',
+      outcome:
+        'Projet en cours — architecture transverse, environnements Docker et CI GitHub Actions en place, jalon MVP fixé au 29 janvier 2027 et Go / No-Go v1.0 au 12 mars 2027.',
+      h1: 'Registre de transactions immuable et journal d’audit en ajout seul',
+      h2: 'Authentification forte Argon2id, TOTP obligatoire, JWT et Voters Symfony',
+      h3: 'Workers asynchrones Redis pour cotations, imports chiffrés et e-mails',
+    },
     pea: {
       category: 'Finance quantitative',
       description:
@@ -152,10 +172,52 @@ export default {
       h2: 'Conception des parcours utilisateur de bout en bout',
       h3: 'Environnements conteneurisés avec Docker',
     },
+    journal: {
+      category: 'FinTech · Full-stack',
+      description:
+        'Journal de trading personnel auto-hébergé (plan de séance, trades, bilan, statistiques en R) avec serveur MCP pour l’analyse assistée par IA.',
+      context:
+        'Sans API côté courtier, suivre rigoureusement son plan de trading et analyser ses performances demande un outil dédié, rapide et entièrement maîtrisé.',
+      approach:
+        'Monorepo TypeScript réunissant une interface Nuxt 4, une API Fastify 5 et PostgreSQL 16 (Drizzle), le tout conteneurisé avec Docker et exposé derrière Caddy. Un serveur MCP intégré permet à Claude de lire les séances et d’enregistrer des retours structurés.',
+      outcome:
+        'Projet en cours — déjà déployé sur mon infrastructure personnelle infra-vps1, avec tests Vitest, analyse de marché et serveur MCP fonctionnel.',
+      h1: 'Suivi complet : plan de séance, exécutions, émotions et bilan',
+      h2: 'Calcul automatique des métriques en R, espérance et statistiques par setup',
+      h3: 'Serveur MCP HTTP sécurisé par jeton pour les revues assistées par IA',
+    },
+    bot: {
+      category: 'Marchés · Automatisation',
+      description:
+        'Bot Discord personnel qui surveille l’actualité des marchés et macroéconomique et envoie les alertes prioritaires en message privé.',
+      context:
+        'Trier manuellement le flux d’actualités avant l’ouverture des séances fait perdre du temps. Ce bot filtre les nouvelles pertinentes sur les instruments suivis.',
+      approach:
+        'Service Node.js 22 / TypeScript utilisant discord.js, rss-parser et Zod, conteneurisé avec Docker. Chaque alerte est étiquetée selon les instruments (US100, FRA40, Or…), le contexte pré-ouverture et un biais heuristique ou issu de l’API (sans constituer un signal de trading).',
+      outcome: 'Projet en cours — veille active en environnement Docker avec tests automatisés.',
+      h1: 'Alertes prioritaires configurables par instrument et filtre macro',
+      h2: 'Étiquetage pré-ouverture et estimation de biais haussier, baissier ou neutre',
+      h3: 'Validation stricte de la configuration et des flux avec Zod',
+    },
+    vps1: {
+      category: 'Infrastructure · DevOps',
+      description:
+        'Plateforme serveur personnelle (Debian 13) conçue pour auto-héberger mes applications de manière sécurisée, reproductible et sauvegardée.',
+      context:
+        'Disposer d’un socle unique pour héberger mes projets personnels (dont journal-trading) sans dépendre de plateformes managées coûteuses ni sacrifier la sécurité.',
+      approach:
+        'Infrastructure provisionnée avec OpenTofu sur un VPS OVH : administration isolée via Tailscale, durcissement et CrowdSec, frontal HTTPS Caddy, forge Git Forgejo et sauvegardes chiffrées hors site avec restic vers Scaleway Object Storage.',
+      outcome: 'Projet en cours — plateforme opérationnelle et documentée (runbook et modèle de sécurité).',
+      h1: 'Administration privée via Tailscale et surface exposée réduite au minimum',
+      h2: 'Protection active avec CrowdSec et reverse proxy HTTPS automatique Caddy',
+      h3: 'Sauvegardes chiffrées hors site automatisées (restic + Scaleway Object Storage)',
+    },
   },
   quick: {
     title: 'Actions rapides',
-    cv: { label: 'Télécharger mon CV', hint: 'PDF · version française' },
+    cvFr: { label: 'Télécharger mon CV (FR)', hint: 'PDF · version française' },
+    cvEn: { label: 'Télécharger mon CV (EN)', hint: 'PDF · version anglaise' },
+    cvUsUk: { label: 'CV international', hint: 'PDF · format US / UK' },
   },
   skills: {
     label: 'Allocation',

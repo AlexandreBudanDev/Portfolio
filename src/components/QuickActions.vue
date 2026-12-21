@@ -9,8 +9,11 @@ const root = ref<HTMLElement | null>(null)
 const open = ref(false)
 
 // One SVG path per action id; add an entry here when adding an action.
+const downloadIcon = ['M12 3v12', 'm7 10 5 5 5-5', 'M5 21h14']
 const icons: Record<(typeof quickActions)[number]['id'], string[]> = {
-  cv: ['M12 3v12', 'm7 10 5 5 5-5', 'M5 21h14'],
+  cvFr: downloadIcon,
+  cvEn: downloadIcon,
+  cvUsUk: downloadIcon,
 }
 
 const fileUrl = (file: string) => import.meta.env.BASE_URL + encodeURI(file)
@@ -43,7 +46,7 @@ onBeforeUnmount(() => {
   >
     <div
       id="quick-actions"
-      class="w-64 origin-bottom-right rounded-xl border border-line bg-surface/95 p-1.5 shadow-2xl shadow-black/50 backdrop-blur-md transition-[opacity,scale] duration-300 ease-expo"
+      class="w-72 origin-bottom-right rounded-xl border border-line bg-surface/95 p-1.5 shadow-2xl shadow-black/50 backdrop-blur-md transition-[opacity,scale] duration-300 ease-expo"
       :class="open ? 'pointer-events-auto scale-100 opacity-100' : 'scale-95 opacity-0'"
       :inert="!open"
     >

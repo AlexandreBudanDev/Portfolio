@@ -99,8 +99,14 @@ const en: typeof fr = {
   project: {
     back: 'Back to projects',
     type: 'Type',
+    status: 'Status',
+    statuses: {
+      in_progress: 'In progress',
+      active: 'Active',
+    },
     stack: 'Stack',
     code: 'Source code',
+    academic: 'RNCP 7 project',
     personal: 'Personal project',
     professional: 'Professional project',
     repository: 'View repository',
@@ -114,6 +120,20 @@ const en: typeof fr = {
     next: 'Next project',
   },
   projects: {
+    novapulse: {
+      category: 'FinTech · SaaS · RNCP 7',
+      description:
+        'Multi-role SaaS wealth management platform (client, advisor, administrator), built as an RNCP level 7 final-year project.',
+      context:
+        'A final-year project answering a full specification for a wealth management firm (8 advisors, 450 clients, €85M AUM) looking to replace Excel spreadsheets with a secure, auditable platform.',
+      approach:
+        'Multi-repository architecture separating a Symfony 7.4 / API Platform API (Domain, Application, Infrastructure, Exposition layers), asynchronous Messenger/Redis workers and a Vue 3 / TypeScript / ECharts interface. Domain rules forbid floating-point arithmetic (Money Value Object and bcmath) and keep external calls outside the HTTP request cycle.',
+      outcome:
+        'Project in progress — cross-cutting architecture, Docker environments and GitHub Actions CI are in place; MVP milestone set for 29 January 2027 and Go / No-Go v1.0 for 12 March 2027.',
+      h1: 'Immutable transaction ledger and append-only audit log',
+      h2: 'Strong authentication with Argon2id, mandatory TOTP, JWT and Symfony Voters',
+      h3: 'Asynchronous Redis workers for market quotes, encrypted imports and emails',
+    },
     pea: {
       category: 'Quantitative finance',
       description:
@@ -154,10 +174,52 @@ const en: typeof fr = {
       h2: 'End-to-end user journey design',
       h3: 'Containerised environments with Docker',
     },
+    journal: {
+      category: 'FinTech · Full-stack',
+      description:
+        'Self-hosted personal trading journal (session plan, trades, review, R-multiple metrics) with a built-in MCP server for AI-assisted analysis.',
+      context:
+        'With no broker API available, following a trading plan rigorously and reviewing performance calls for a dedicated, fast and fully controlled tool.',
+      approach:
+        'TypeScript monorepo combining a Nuxt 4 front-end, a Fastify 5 API and PostgreSQL 16 (Drizzle), containerised with Docker behind Caddy. An integrated MCP server lets Claude read sessions and save structured feedback.',
+      outcome:
+        'Project in progress — already deployed on my personal infra-vps1 platform, with Vitest suites, market analysis views and a working MCP server.',
+      h1: 'End-to-end workflow: session plan, executions, emotions and review',
+      h2: 'Automatic R-multiple metrics, expectancy and statistics per setup',
+      h3: 'Token-authenticated HTTP MCP server for AI-assisted trade reviews',
+    },
+    bot: {
+      category: 'Markets · Automation',
+      description:
+        'Personal Discord bot that monitors market and macro news and sends priority alerts via direct message.',
+      context:
+        'Sorting news feeds manually before the market open takes time. This bot filters relevant headlines for the instruments I track.',
+      approach:
+        'Node.js 22 / TypeScript service using discord.js, rss-parser and Zod, containerised with Docker. Each alert is tagged with affected instruments (US100, FRA40, Gold…), pre-market context and a heuristic or API sentiment bias (not a trading signal).',
+      outcome: 'Project in progress — running in Docker with automated tests.',
+      h1: 'Configurable priority alerts per instrument and macro filter',
+      h2: 'Pre-market tagging and bullish, bearish or neutral bias labels',
+      h3: 'Strict configuration and feed validation powered by Zod',
+    },
+    vps1: {
+      category: 'Infrastructure · DevOps',
+      description:
+        'Personal server platform (Debian 13) designed to self-host my applications securely, reproducibly and with off-site backups.',
+      context:
+        'Having a single foundation to host my personal projects (including journal-trading) without relying on costly managed platforms or compromising security.',
+      approach:
+        'Infrastructure provisioned with OpenTofu on an OVH VPS: private administration over Tailscale, hardening and CrowdSec, Caddy HTTPS edge proxy, Forgejo Git forge and encrypted off-site backups via restic to Scaleway Object Storage.',
+      outcome: 'Project in progress — operational platform with a documented runbook and security model.',
+      h1: 'Private administration over Tailscale with minimal public surface',
+      h2: 'Active protection via CrowdSec and automated HTTPS with Caddy',
+      h3: 'Encrypted off-site backups (restic + Scaleway Object Storage)',
+    },
   },
   quick: {
     title: 'Quick actions',
-    cv: { label: 'Download my CV', hint: 'PDF · French version' },
+    cvFr: { label: 'Download my CV (FR)', hint: 'PDF · French version' },
+    cvEn: { label: 'Download my CV (EN)', hint: 'PDF · English version' },
+    cvUsUk: { label: 'International CV', hint: 'PDF · US / UK format' },
   },
   skills: {
     label: 'Allocation',
