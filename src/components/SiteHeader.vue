@@ -15,6 +15,8 @@ const hidden = ref(false)
 const menuOpen = ref(false)
 let trigger: ScrollTrigger | undefined
 
+const homeHref = (section: string) => router.resolve({ name: 'home', hash: `#${section}` }).href
+
 /** Scrolls to a section of the home page, going back to it first if needed. */
 async function navigate(section: string) {
   menuOpen.value = false
@@ -45,7 +47,7 @@ onBeforeUnmount(() => trigger?.kill())
     :class="hidden && !menuOpen ? '-translate-y-full' : 'translate-y-0'"
   >
     <div class="relative flex items-center justify-between px-6 py-4 md:px-10">
-      <a v-magnetic href="/#top" class="font-display text-2xl italic" :aria-label="site.name" @click.prevent="navigate('top')">
+      <a v-magnetic :href="homeHref('top')" class="font-display text-2xl italic" :aria-label="site.name" @click.prevent="navigate('top')">
         {{ site.initials }}<span class="text-accent">.</span>
       </a>
 
@@ -53,7 +55,7 @@ onBeforeUnmount(() => trigger?.kill())
         <a
           v-for="link in links"
           :key="link"
-          :href="`/#${link}`"
+          :href="homeHref(link)"
           @click.prevent="navigate(link)"
           class="rounded-full px-3.5 py-1.5 text-[0.8125rem] text-paper/70 transition-colors duration-300 hover:bg-paper hover:text-ink"
         >

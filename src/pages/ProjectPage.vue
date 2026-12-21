@@ -47,7 +47,7 @@ const highlights = ['h1', 'h2', 'h3'] as const
 
       <dl v-reveal="{ delay: 0.25 }" class="self-end border-t border-line text-sm md:col-span-4">
         <div class="flex items-baseline justify-between gap-6 border-b border-line py-3">
-          <dt class="eyebrow">{{ t('project.status') }}</dt>
+          <dt class="eyebrow">{{ t('project.type') }}</dt>
           <dd class="text-right text-paper/85">{{ t(`project.${project.kind}`) }}</dd>
         </div>
         <div class="flex items-baseline justify-between gap-6 border-b border-line py-3">

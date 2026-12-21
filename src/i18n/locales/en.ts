@@ -1,6 +1,10 @@
 import type fr from './fr'
 
 const en: typeof fr = {
+  meta: {
+    title: 'Alexandre Budan — Portfolio',
+    description: 'Portfolio of Alexandre Budan — full-stack developer and technical lead in Lyon.',
+  },
   nav: {
     about: 'Profile',
     experience: 'Experience',
@@ -95,7 +99,6 @@ const en: typeof fr = {
   project: {
     back: 'Back to projects',
     type: 'Type',
-    status: 'Status',
     stack: 'Stack',
     code: 'Source code',
     personal: 'Personal project',

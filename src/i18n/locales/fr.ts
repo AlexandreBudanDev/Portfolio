@@ -1,4 +1,8 @@
 export default {
+  meta: {
+    title: 'Alexandre Budan — Portfolio',
+    description: 'Portfolio d’Alexandre Budan — développeur full-stack et lead technique à Lyon.',
+  },
   nav: {
     about: 'Profil',
     experience: 'Parcours',
@@ -93,7 +97,6 @@ export default {
   project: {
     back: 'Retour aux projets',
     type: 'Type',
-    status: 'Statut',
     stack: 'Stack',
     code: 'Code source',
     personal: 'Projet personnel',
