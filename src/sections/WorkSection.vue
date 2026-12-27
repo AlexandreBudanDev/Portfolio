@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { RouterLink, useRouter } from 'vue-router'
 import CarouselChart from '../components/CarouselChart.vue'
@@ -9,9 +9,7 @@ import { gsap, scrollToTarget, ScrollTrigger } from '../lib/motion'
 
 const GAP = 32
 /** Scroll distance spent on each card, as a fraction of the viewport height */
-const SCROLL_PER_CARD = 0.8
-/** Share of that distance during which a card rests at the centre */
-const DWELL = 0.4
+const SCROLL_PER_CARD = 0.5
 
 const { t } = useI18n()
 const router = useRouter()
@@ -23,26 +21,32 @@ const last = projects.length - 1
 const progress = ref(0)
 /** Distance in px between two neighbouring cards */
 const slide = ref(0)
-const active = computed(() => Math.min(last, Math.max(0, Math.round(progress.value))))
+/** Card selected by the scroll; `progress` glides towards it */
+const active = ref(0)
+/** Raw scroll progress (0–1), so the bar responds between two cards */
+const scrolled = ref(0)
 
-const ease = gsap.parseEase('power2.inOut')
 let media: gsap.MatchMedia | undefined
 let trigger: ScrollTrigger | undefined
 let resizeObserver: ResizeObserver | undefined
 
-/** Maps raw scroll progress (0–1) to a card index that lingers on each card. */
-function settle(raw: number) {
-  const position = raw * last
-  const index = Math.min(last - 1, Math.floor(position))
-  const between = gsap.utils.clamp(0, 1, (position - index - DWELL / 2) / (1 - DWELL))
-  return index + ease(between)
+/** Scroll only picks the card: the glide has its own timing and always ends centred. */
+function onScroll(raw: number) {
+  scrolled.value = raw
+  const index = Math.round(raw * last)
+  if (index === active.value) return
+  active.value = index
+  gsap.to(progress, { value: index, duration: 0.8, ease: 'power3.out', overwrite: true })
 }
 
 function goTo(index: number) {
   const target = Math.min(last, Math.max(0, index))
   // While pinned, navigating means scrolling the page to that card's position.
   if (trigger) scrollToTarget(trigger.start + (target / last) * (trigger.end - trigger.start))
-  else progress.value = target
+  else {
+    active.value = progress.value = target
+    scrolled.value = target / last
+  }
 }
 
 /** The centred card opens its project page; a side card comes to the centre. */
@@ -74,7 +78,7 @@ onMounted(() => {
       end: () => `+=${last * window.innerHeight * SCROLL_PER_CARD}`,
       pin: true,
       invalidateOnRefresh: true,
-      onUpdate: (self) => (progress.value = settle(self.progress)),
+      onUpdate: (self) => onScroll(self.progress),
     })
     return () => (trigger = undefined)
   })
@@ -83,6 +87,7 @@ onMounted(() => {
 onBeforeUnmount(() => {
   resizeObserver?.disconnect()
   media?.revert()
+  gsap.killTweensOf(progress)
 })
 </script>
 
@@ -171,7 +176,7 @@ onBeforeUnmount(() => {
       <div class="h-px w-32 bg-line md:w-48">
         <div
           class="h-full origin-left bg-accent"
-          :style="{ transform: `scaleX(${Math.min(1, Math.max(0, progress / last))})` }"
+          :style="{ transform: `scaleX(${scrolled})` }"
         />
       </div>
       <button
