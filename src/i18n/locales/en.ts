@@ -196,7 +196,7 @@ const en: typeof fr = {
       approach:
         'TypeScript monorepo combining a Nuxt 4 front-end, a Fastify 5 API and PostgreSQL 16 (Drizzle), containerised with Docker behind Caddy. An integrated MCP server lets Claude read sessions and save structured feedback.',
       outcome:
-        'Project in progress — already deployed on my personal infra-vps1 platform, with Vitest suites, market analysis views and a working MCP server.',
+        'Project in progress — ready to be deployed on my personal server, with Vitest suites, market analysis views and a working MCP server.',
       h1: 'End-to-end workflow: session plan, executions, emotions and review',
       h2: 'Automatic R-multiple metrics, expectancy and statistics per setup',
       h3: 'Token-authenticated HTTP MCP server for AI-assisted trade reviews',

@@ -194,7 +194,7 @@ export default {
       approach:
         'Monorepo TypeScript réunissant une interface Nuxt 4, une API Fastify 5 et PostgreSQL 16 (Drizzle), le tout conteneurisé avec Docker et exposé derrière Caddy. Un serveur MCP intégré permet à Claude de lire les séances et d’enregistrer des retours structurés.',
       outcome:
-        'Projet en cours — déjà déployé sur mon infrastructure personnelle infra-vps1, avec tests Vitest, analyse de marché et serveur MCP fonctionnel.',
+        'Projet en cours — prêt à être déployé sur mon serveur personnel, avec tests Vitest, analyse de marché et serveur MCP fonctionnel.',
       h1: 'Suivi complet : plan de séance, exécutions, émotions et bilan',
       h2: 'Calcul automatique des métriques en R, espérance et statistiques par setup',
       h3: 'Serveur MCP HTTP sécurisé par jeton pour les revues assistées par IA',
