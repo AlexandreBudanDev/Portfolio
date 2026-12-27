@@ -1,0 +1,39 @@
+# Serves the static site over HTTP. TLS is terminated by the reverse proxy in front of the container.
+{
+	admin off
+	auto_https off
+}
+
+:8080 {
+	root * /srv
+	encode zstd gzip
+
+	# Hashed bundles never change. The CVs share /assets but keep their name, hence the precise pattern.
+	@hashed path_regexp ^/assets/.+-[A-Za-z0-9_-]{8}\.(js|css|woff2?)$
+	header @hashed Cache-Control "public, max-age=31536000, immutable"
+	@unhashed not path_regexp ^/assets/.+-[A-Za-z0-9_-]{8}\.(js|css|woff2?)$
+	header @unhashed Cache-Control "no-cache"
+
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy strict-origin-when-cross-origin
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	# PDFs are left out: browsers apply the policy to their built-in viewer.
+	# `style-src-attr` covers the inline styles set by Vue and GSAP; `data:` the small inlined fonts and textures.
+	@pages not path *.pdf
+	header @pages Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+
+	# A missing file is a real 404; only page URLs fall back to the app.
+	@files path_regexp \.[a-z0-9]+$
+	handle @files {
+		file_server
+	}
+	handle {
+		try_files {path} /index.html
+		file_server
+	}
+}
