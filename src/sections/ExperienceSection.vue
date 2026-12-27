@@ -5,7 +5,6 @@ import SplitText from '../components/SplitText.vue'
 import { experiences } from '../content/site'
 
 const { t } = useI18n()
-const bullets = ['b1', 'b2', 'b3'] as const
 </script>
 
 <template>
@@ -36,7 +35,7 @@ const bullets = ['b1', 'b2', 'b3'] as const
             <p class="mt-1.5 text-sm text-accent">{{ experience.company }}</p>
 
             <ul class="mt-6 space-y-4">
-              <li v-for="bullet in bullets" :key="bullet" class="text-sm leading-relaxed text-paper/65">
+              <li v-for="bullet in experience.bullets" :key="bullet" class="text-sm leading-relaxed text-paper/65">
                 <span class="text-paper">{{ t(`experience.${experience.id}.${bullet}.label`) }}.</span>
                 {{ t(`experience.${experience.id}.${bullet}.text`) }}
               </li>

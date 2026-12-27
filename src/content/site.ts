@@ -8,7 +8,7 @@ export const site = {
   email: 'alexandrebudan@outlook.com',
   timeZone: 'Europe/Paris',
   socials: [
-    { label: 'GitHub', href: 'https://github.com/AlexandreBudanDev' },
+    { label: 'GitHub', href: 'https://github.com/AlexandreBudan' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/alexandre-budan/' },
   ],
 } as const
@@ -24,12 +24,19 @@ export interface Experience {
   /** Key of the translated texts under `experience.<id>` */
   id: 'azygo' | 'ucly'
   company: string
+  /** Keys of the translated bullets, in display order */
+  bullets: readonly ('b1' | 'b2' | 'b3' | 'b4')[]
   stack: string[]
 }
 
 export const experiences: Experience[] = [
-  { id: 'azygo', company: 'Azygo', stack: ['Vue.js', 'Laravel', 'Docker', 'Figma'] },
-  { id: 'ucly', company: 'UCLy', stack: ['Symfony', 'PHP', 'Oracle PL/SQL', 'Moodle', 'Docker', 'Git'] },
+  { id: 'azygo', company: 'Azygo', bullets: ['b1', 'b2', 'b3', 'b4'], stack: ['Vue.js', 'Laravel', 'Docker', 'Figma'] },
+  {
+    id: 'ucly',
+    company: 'UCLy',
+    bullets: ['b1', 'b2', 'b3'],
+    stack: ['Symfony', 'PHP', 'Oracle PL/SQL', 'Moodle', 'Docker', 'Git'],
+  },
 ]
 
 export interface Project {
@@ -43,6 +50,13 @@ export interface Project {
   stack: string[]
   /** Public repository, when there is one */
   href?: string
+  /** Screenshots (16:9), captioned by the `projects.<id>.<caption>` texts. Files are relative to `public/`. */
+  visuals: readonly Visual[]
+}
+
+export interface Visual {
+  file: string
+  caption: 'v1' | 'v2'
 }
 
 export const projects: Project[] = [
@@ -53,6 +67,10 @@ export const projects: Project[] = [
     kind: 'academic',
     status: 'in_progress',
     stack: ['Symfony 7.4', 'API Platform', 'Vue 3', 'TypeScript', 'PostgreSQL', 'Redis', 'Docker'],
+    visuals: [
+      { file: 'projects/novapulse-1.webp', caption: 'v1' },
+      { file: 'projects/novapulse-2.webp', caption: 'v2' },
+    ],
   },
   {
     id: 'pea',
@@ -61,7 +79,11 @@ export const projects: Project[] = [
     kind: 'personal',
     status: 'active',
     stack: ['Python', 'pandas', 'NumPy', 'Docker'],
-    href: 'https://github.com/AlexandreBudan/PEA-management',
+    href: 'https://github.com/AlexandreBudanDev/PEA-management',
+    visuals: [
+      { file: 'projects/pea-1.webp', caption: 'v1' },
+      { file: 'projects/pea-2.webp', caption: 'v2' },
+    ],
   },
   {
     id: 'journal',
@@ -71,6 +93,10 @@ export const projects: Project[] = [
     status: 'in_progress',
     stack: ['Nuxt 4', 'Fastify 5', 'PostgreSQL', 'Drizzle', 'Docker', 'Caddy'],
     href: 'https://github.com/AlexandreBudanDev/journal-trading',
+    visuals: [
+      { file: 'projects/journal-1.webp', caption: 'v1' },
+      { file: 'projects/journal-2.webp', caption: 'v2' },
+    ],
   },
   {
     id: 'bot',
@@ -79,6 +105,11 @@ export const projects: Project[] = [
     kind: 'personal',
     status: 'in_progress',
     stack: ['TypeScript', 'Node.js', 'discord.js', 'Zod', 'Docker'],
+    href: 'https://github.com/AlexandreBudan/bot-trading-news',
+    visuals: [
+      { file: 'projects/bot-1.webp', caption: 'v1' },
+      { file: 'projects/bot-2.webp', caption: 'v2' },
+    ],
   },
   {
     id: 'vps1',
@@ -87,7 +118,10 @@ export const projects: Project[] = [
     kind: 'personal',
     status: 'in_progress',
     stack: ['OpenTofu', 'Docker', 'Caddy', 'Tailscale', 'CrowdSec', 'restic'],
-    href: 'https://github.com/AlexandreBudanDev/infra-vps1',
+    visuals: [
+      { file: 'projects/vps1-1.webp', caption: 'v1' },
+      { file: 'projects/vps1-2.webp', caption: 'v2' },
+    ],
   },
   {
     id: 'nexus',
@@ -97,6 +131,10 @@ export const projects: Project[] = [
     status: 'in_progress',
     stack: ['Tauri', 'Vue 3', 'TypeScript', 'Pinia'],
     href: 'https://github.com/AlexandreBudanDev/nexus-desk',
+    visuals: [
+      { file: 'projects/nexus-1.webp', caption: 'v1' },
+      { file: 'projects/nexus-2.webp', caption: 'v2' },
+    ],
   },
   {
     id: 'azygo',
@@ -105,6 +143,10 @@ export const projects: Project[] = [
     kind: 'professional',
     status: 'in_progress',
     stack: ['Vue.js', 'Laravel', 'Docker', 'Figma'],
+    visuals: [
+      { file: 'projects/azygo-1.webp', caption: 'v1' },
+      { file: 'projects/azygo-2.webp', caption: 'v2' },
+    ],
   },
 ]
 

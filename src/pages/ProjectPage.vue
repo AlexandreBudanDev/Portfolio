@@ -18,6 +18,8 @@ const next = computed(() => projects[(index.value + 1) % projects.length])
 
 const sections = ['context', 'approach', 'outcome'] as const
 const highlights = ['h1', 'h2', 'h3'] as const
+
+const fileUrl = (file: string) => import.meta.env.BASE_URL + encodeURI(file)
 </script>
 
 <template>
@@ -121,18 +123,31 @@ const highlights = ['h1', 'h2', 'h3'] as const
       </aside>
     </div>
 
-    <!-- Slots for screenshots, to be replaced by real images -->
-    <section class="mt-20 md:mt-28">
+    <!-- Screenshots: each one opens full size, terminal text being hard to read at half width -->
+    <section v-if="project.visuals.length" class="mt-20 md:mt-28">
       <p v-reveal class="eyebrow">{{ t('project.visuals') }}</p>
-      <div class="mt-5 grid gap-4 md:grid-cols-2">
-        <div
-          v-for="slot in 2"
-          :key="slot"
-          v-reveal="{ delay: (slot - 1) * 0.1 }"
-          class="flex aspect-video items-center justify-center rounded-2xl border border-dashed border-line font-mono text-[0.6875rem] tracking-wider text-mute uppercase"
-        >
-          {{ t('project.placeholder') }}
-        </div>
+      <div class="mt-5 grid gap-x-4 gap-y-8 md:grid-cols-2">
+        <figure v-for="(visual, order) in project.visuals" :key="visual.file" v-reveal="{ delay: order * 0.1 }">
+          <a
+            :href="fileUrl(visual.file)"
+            :title="t('project.openVisual')"
+            target="_blank"
+            class="group block overflow-hidden rounded-2xl border border-line transition-colors duration-500 hover:border-accent/50"
+          >
+            <img
+              :src="fileUrl(visual.file)"
+              :alt="t(`projects.${project.id}.${visual.caption}`)"
+              width="1920"
+              height="1080"
+              loading="lazy"
+              decoding="async"
+              class="aspect-video w-full object-cover object-top transition-transform duration-700 ease-expo group-hover:scale-[1.02]"
+            />
+          </a>
+          <figcaption class="mt-3 text-sm leading-relaxed text-paper/65">
+            {{ t(`projects.${project.id}.${visual.caption}`) }}
+          </figcaption>
+        </figure>
       </div>
     </section>
 

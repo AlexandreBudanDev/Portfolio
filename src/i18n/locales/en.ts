@@ -55,24 +55,28 @@ const en: typeof fr = {
     label: 'Track record',
     title: 'Experience',
     azygo: {
-      role: 'Technical lead and full-stack developer',
+      role: 'Co-founder and Chief Commercial Officer',
       period: 'Nov 2025 — Present',
       place: 'Lyon, France',
       b1: {
-        label: 'Project governance',
-        text: 'Led the creative and product initiative, coordinating cross-functional work on the brand identity redesign and the development of a custom CRM.',
+        label: 'Strategy and business model',
+        text: 'Built the offering and pricing for schools and student associations, based on market and competitor analysis.',
       },
       b2: {
-        label: 'Product design and UI/UX',
-        text: 'Designed end-to-end user journeys and interactive prototypes in Figma, balancing user experience with technical constraints.',
+        label: 'Business development',
+        text: 'Prospected campuses and student unions, led the negotiation through to the signed contract with a first pilot school, then structured the offering for partner businesses.',
       },
       b3: {
-        label: 'Full-stack development',
-        text: 'Built responsive web interfaces with Vue.js and scalable backend APIs with Laravel, running on containerised Docker environments.',
+        label: 'Company creation and management',
+        text: 'Leading the incorporation of the company I am founding with two partners: governance, contracts, GDPR compliance and administration. Supervising students working on the project.',
+      },
+      b4: {
+        label: 'Product and development',
+        text: 'Designed user journeys in Figma and contributed to building the CRM with Vue.js, Laravel and Docker.',
       },
     },
     ucly: {
-      role: 'Technical project lead and software engineer',
+      role: 'Full-stack developer (work-study)',
       period: 'Work-study',
       place: 'Lyon, France',
       b1: {
@@ -116,7 +120,7 @@ const en: typeof fr = {
     outcome: 'Outcome',
     highlights: 'Highlights',
     visuals: 'Visuals',
-    placeholder: 'Visual coming soon',
+    openVisual: 'Open full size (new tab)',
     next: 'Next project',
   },
   projects: {
@@ -133,6 +137,8 @@ const en: typeof fr = {
       h1: 'Immutable transaction ledger and append-only audit log',
       h2: 'Strong authentication with Argon2id, mandatory TOTP, JWT and Symfony Voters',
       h3: 'Asynchronous Redis workers for market quotes, encrypted imports and emails',
+      v1: 'Figma mockup — adviser dashboard, fictional data',
+      v2: 'Figma mockup — client area, fictional data',
     },
     pea: {
       category: 'Quantitative finance',
@@ -147,6 +153,8 @@ const en: typeof fr = {
       h1: 'Orders computed in whole shares, leftover cash carried over',
       h2: 'Modular strategies, registered in a central registry',
       h3: 'Atomic writes of the state and the order log',
+      v1: 'Daily analysis — sample portfolio, simulated prices',
+      v2: 'Initial orders and monthly deposit — sample portfolio, simulated prices',
     },
     nexus: {
       category: 'Desktop app',
@@ -160,19 +168,24 @@ const en: typeof fr = {
       h1: 'Independent widgets: calendar, mail, memos, to-dos, AI assistant',
       h2: 'Customisable theme',
       h3: 'Starts automatically with the system',
+      v1: 'Dashboard in dark theme — sample data',
+      v2: 'Widget layout editor, light theme',
     },
     azygo: {
-      category: 'Product · CRM',
+      category: 'Start-up · Association CRM',
       description:
-        'Custom CRM and brand identity redesign: user journeys, Figma prototypes, Vue.js interfaces and Laravel APIs.',
+        'A turnkey tool for student unions: a web CRM to run the association and a mobile app for student life. As co-founder, I lead the commercial side.',
       context:
-        'At Azygo I lead the creative and product initiative: the brand identity redesign and the development of a custom CRM.',
+        'Azygo helps student associations manage their contacts, partners, events and tasks in one place. We are three co-founders; as Chief Commercial Officer, I am in charge of the offering, schools and partnerships.',
       approach:
-        'User journeys and interactive prototypes are designed in Figma, then built as responsive Vue.js interfaces and Laravel APIs, on Docker environments.',
-      outcome: 'Project in progress.',
-      h1: 'Coordination of cross-functional work',
-      h2: 'End-to-end user journey design',
-      h3: 'Containerised environments with Docker',
+        'Conversations with student unions and schools shape the offering and the product priorities. User journeys are designed in Figma, then built with Vue.js interfaces and Laravel APIs on Docker environments.',
+      outcome:
+        'Project in progress — contract signed with a first pilot school, mobile app released and company being incorporated.',
+      h1: 'Offering and business model built for schools and associations',
+      h2: 'Led the negotiation through to a signed contract with a first pilot school',
+      h3: 'Modular CRM: contacts, partners, events, tasks and memberships',
+      v1: 'Association tasks in Kanban view — fictional data',
+      v2: 'CRM contacts — fictional data',
     },
     journal: {
       category: 'FinTech · Full-stack',
@@ -187,6 +200,8 @@ const en: typeof fr = {
       h1: 'End-to-end workflow: session plan, executions, emotions and review',
       h2: 'Automatic R-multiple metrics, expectancy and statistics per setup',
       h3: 'Token-authenticated HTTP MCP server for AI-assisted trade reviews',
+      v1: 'R-multiple statistics — demo data',
+      v2: 'Trade review on the chart — demo data',
     },
     bot: {
       category: 'Markets · Automation',
@@ -200,6 +215,8 @@ const en: typeof fr = {
       h1: 'Configurable priority alerts per instrument and macro filter',
       h2: 'Pre-market tagging and bullish, bearish or neutral bias labels',
       h3: 'Strict configuration and feed validation powered by Zod',
+      v1: 'Alerts generated by the bot — local rendering',
+      v2: 'The /briefing command — local rendering',
     },
     vps1: {
       category: 'Infrastructure · DevOps',
@@ -213,6 +230,8 @@ const en: typeof fr = {
       h1: 'Private administration over Tailscale with minimal public surface',
       h2: 'Active protection via CrowdSec and automated HTTPS with Caddy',
       h3: 'Encrypted off-site backups (restic + Scaleway Object Storage)',
+      v1: 'Platform architecture diagram',
+      v2: 'Validating the OpenTofu and Caddy configurations',
     },
   },
   quick: {

@@ -51,6 +51,8 @@ src/
 
 **Ajouter un projet** : une entrée dans `projects` (`site.ts`) et ses textes sous `projects.<id>` dans les deux fichiers de langue. Sa carte et sa page `/projects/<id>` sont créées automatiquement.
 
+**Ajouter ou remplacer une capture** : une image 16:9 (WebP, 1920 × 1080) dans `public/projects/`, déclarée dans `visuals` (`site.ts`) et légendée par `v1` / `v2` dans les deux fichiers de langue. Uniquement des données de démonstration, et la légende le précise.
+
 **Ajouter une action rapide** : une entrée dans `quickActions` (`site.ts`), son icône dans `QuickActions.vue` et son libellé sous `quick.<id>`.
 
 Les couleurs et polices sont des variables dans le bloc `@theme` de `src/style.css`.

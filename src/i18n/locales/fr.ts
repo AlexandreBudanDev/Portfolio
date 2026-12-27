@@ -53,24 +53,28 @@ export default {
     label: 'Track record',
     title: 'Parcours',
     azygo: {
-      role: 'Responsable technique et développeur full-stack',
+      role: 'Cofondateur et directeur général commercial',
       period: 'Nov. 2025 — Aujourd’hui',
       place: 'Lyon, France',
       b1: {
-        label: 'Gouvernance du projet',
-        text: 'Direction de l’initiative créative et produit, en coordonnant les efforts interfonctionnels liés à la refonte de l’identité de marque et au développement d’un CRM sur mesure.',
+        label: 'Stratégie et modèle économique',
+        text: 'Construction de l’offre et des tarifs destinés aux écoles et aux associations étudiantes, à partir de l’analyse du marché et de la concurrence.',
       },
       b2: {
-        label: 'Conception produit et UI/UX',
-        text: 'Conception des parcours utilisateur de bout en bout et des prototypes interactifs dans Figma, en conciliant expérience utilisateur et contraintes techniques.',
+        label: 'Développement commercial',
+        text: 'Prospection des campus et des BDE, pilotage de la négociation jusqu’à la signature du contrat avec une première école pilote, puis structuration de l’offre pour les commerces partenaires.',
       },
       b3: {
-        label: 'Développement full-stack',
-        text: 'Développement d’interfaces web adaptatives avec Vue.js et d’API backend évolutives avec Laravel, sur des environnements Docker conteneurisés.',
+        label: 'Création et gestion d’entreprise',
+        text: 'Pilotage de la création de la société que je fonde avec deux associés : gouvernance, contrats, conformité RGPD et organisation administrative. Encadrement d’étudiants sur le projet.',
+      },
+      b4: {
+        label: 'Produit et développement',
+        text: 'Conception des parcours dans Figma et contribution au développement du CRM avec Vue.js, Laravel et Docker.',
       },
     },
     ucly: {
-      role: 'Responsable de projet technique et ingénieur logiciel',
+      role: 'Développeur full-stack en alternance',
       period: 'Alternance',
       place: 'Lyon, France',
       b1: {
@@ -114,7 +118,7 @@ export default {
     outcome: 'Résultat',
     highlights: 'Points clés',
     visuals: 'Visuels',
-    placeholder: 'Visuel à venir',
+    openVisual: 'Ouvrir en grand (nouvel onglet)',
     next: 'Projet suivant',
   },
   projects: {
@@ -131,6 +135,8 @@ export default {
       h1: 'Registre de transactions immuable et journal d’audit en ajout seul',
       h2: 'Authentification forte Argon2id, TOTP obligatoire, JWT et Voters Symfony',
       h3: 'Workers asynchrones Redis pour cotations, imports chiffrés et e-mails',
+      v1: 'Maquette Figma — accueil du conseiller, données fictives',
+      v2: 'Maquette Figma — espace client, données fictives',
     },
     pea: {
       category: 'Finance quantitative',
@@ -145,6 +151,8 @@ export default {
       h1: 'Ordres calculés en parts entières, reliquat de trésorerie conservé',
       h2: 'Stratégies modulaires, enregistrées dans un registre central',
       h3: 'Écritures atomiques de l’état et du journal d’ordres',
+      v1: 'Analyse quotidienne — portefeuille d’exemple, cours simulés',
+      v2: 'Ordres initiaux et versement mensuel — portefeuille d’exemple, cours simulés',
     },
     nexus: {
       category: 'Application de bureau',
@@ -158,19 +166,24 @@ export default {
       h1: 'Widgets indépendants : agenda, mails, mémos, tâches, assistant IA',
       h2: 'Thème personnalisable',
       h3: 'Lancement automatique au démarrage du système',
+      v1: 'Tableau de bord en thème sombre — données d’exemple',
+      v2: 'Éditeur de disposition des widgets, thème clair',
     },
     azygo: {
-      category: 'Produit · CRM',
+      category: 'Start-up · CRM associatif',
       description:
-        'CRM sur mesure et refonte de l’identité de marque : parcours utilisateur, prototypes Figma, interfaces Vue.js et API Laravel.',
+        'Outil clé en main pour les BDE : un CRM web pour gérer l’association et une application mobile pour la vie étudiante. Cofondateur, j’en dirige le volet commercial.',
       context:
-        'Chez Azygo, je dirige l’initiative créative et produit : la refonte de l’identité de marque et le développement d’un CRM sur mesure.',
+        'Azygo aide les associations étudiantes à gérer leurs contacts, leurs partenaires, leurs événements et leurs tâches au même endroit. Nous sommes trois cofondateurs ; en tant que directeur général commercial, je porte l’offre, les écoles et les partenariats.',
       approach:
-        'Les parcours utilisateur et les prototypes interactifs sont conçus dans Figma, puis réalisés avec des interfaces adaptatives en Vue.js et des API Laravel, sur des environnements Docker.',
-      outcome: 'Projet en cours.',
-      h1: 'Coordination des efforts interfonctionnels',
-      h2: 'Conception des parcours utilisateur de bout en bout',
-      h3: 'Environnements conteneurisés avec Docker',
+        'Les échanges avec les BDE et les écoles orientent l’offre et les priorités du produit. Les parcours sont conçus dans Figma, puis réalisés avec des interfaces Vue.js et des API Laravel sur des environnements Docker.',
+      outcome:
+        'Projet en cours — contrat signé avec une première école pilote, application mobile publiée et société en cours de création.',
+      h1: 'Offre et modèle économique construits pour les écoles et les associations',
+      h2: 'Négociation pilotée jusqu’à la signature avec une première école pilote',
+      h3: 'CRM modulaire : contacts, partenaires, événements, tâches et adhésions',
+      v1: 'Tâches de l’association en vue Kanban — données fictives',
+      v2: 'Contacts du CRM — données fictives',
     },
     journal: {
       category: 'FinTech · Full-stack',
@@ -185,6 +198,8 @@ export default {
       h1: 'Suivi complet : plan de séance, exécutions, émotions et bilan',
       h2: 'Calcul automatique des métriques en R, espérance et statistiques par setup',
       h3: 'Serveur MCP HTTP sécurisé par jeton pour les revues assistées par IA',
+      v1: 'Statistiques en R — données de démonstration',
+      v2: 'Analyse d’un trade sur le graphique — données de démonstration',
     },
     bot: {
       category: 'Marchés · Automatisation',
@@ -198,6 +213,8 @@ export default {
       h1: 'Alertes prioritaires configurables par instrument et filtre macro',
       h2: 'Étiquetage pré-ouverture et estimation de biais haussier, baissier ou neutre',
       h3: 'Validation stricte de la configuration et des flux avec Zod',
+      v1: 'Alertes générées par le bot — rendu local',
+      v2: 'Commande /briefing — rendu local',
     },
     vps1: {
       category: 'Infrastructure · DevOps',
@@ -211,6 +228,8 @@ export default {
       h1: 'Administration privée via Tailscale et surface exposée réduite au minimum',
       h2: 'Protection active avec CrowdSec et reverse proxy HTTPS automatique Caddy',
       h3: 'Sauvegardes chiffrées hors site automatisées (restic + Scaleway Object Storage)',
+      v1: 'Schéma d’architecture de la plateforme',
+      v2: 'Validation des configurations OpenTofu et Caddy',
     },
   },
   quick: {
