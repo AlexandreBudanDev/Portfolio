@@ -26,7 +26,6 @@ const en: typeof fr = {
     chart: 'Index · base 100 · illustrative data',
     status: {
       live: 'In progress',
-      progress: 'Progress',
       dev: {
         label: 'Dev',
         title: 'RNCP level 7',
@@ -225,11 +224,11 @@ const en: typeof fr = {
       context:
         'Having a single foundation to host my personal projects (including journal-trading) without relying on costly managed platforms or compromising security.',
       approach:
-        'Infrastructure provisioned with OpenTofu on an OVH VPS: private administration over Tailscale, hardening and CrowdSec, Caddy HTTPS edge proxy, Forgejo Git forge and encrypted off-site backups via restic to Scaleway Object Storage.',
+        'Every change goes through versioned code: idempotent scripts prepare the server, OpenTofu describes the cloud resources, applications run in Docker containers behind a shared reverse proxy, and backups are encrypted and stored off site.',
       outcome: 'Project in progress — operational platform with a documented runbook and security model.',
-      h1: 'Private administration over Tailscale with minimal public surface',
-      h2: 'Active protection via CrowdSec and automated HTTPS with Caddy',
-      h3: 'Encrypted off-site backups (restic + Scaleway Object Storage)',
+      h1: 'Administration over a private network with minimal public surface',
+      h2: 'Automatic HTTPS and a single contract to plug in a new application',
+      h3: 'Automated, encrypted off-site backups, restorable per application',
       v1: 'Platform architecture diagram',
       v2: 'Validating the OpenTofu and Caddy configurations',
     },
@@ -257,7 +256,27 @@ const en: typeof fr = {
     cta: 'Send an email',
     note: 'Open to FinTech opportunities and full-stack projects.',
   },
-  footer: { localTime: 'Lyon', backToTop: 'Back to top' },
+  footer: { localTime: 'Lyon', backToTop: 'Back to top', legal: 'Legal notice' },
+  legal: {
+    title: 'Legal notice',
+    back: 'Back to home',
+    publisher: {
+      title: 'Publisher',
+      text: 'Personal website published by Alexandre Budan, Lyon (France), who is also its publication director.',
+    },
+    host: {
+      title: 'Hosting provider',
+      text: 'OVH SAS, 2 rue Kellermann, 59100 Roubaix, France. Phone: 1007 (from France).',
+    },
+    privacy: {
+      title: 'Personal data',
+      text: 'This site uses no cookies, no analytics and no third-party services. Your language choice is stored in your browser. To detect attacks and outages, the server keeps technical logs (IP address, requested page, browser). For any question or request about your data, write to the contact address.',
+    },
+    content: {
+      title: 'Content',
+      text: 'The texts, visuals and code of this site belong to their author unless stated otherwise. The prices and charts shown are decorative and are not investment advice.',
+    },
+  },
 }
 
 export default en

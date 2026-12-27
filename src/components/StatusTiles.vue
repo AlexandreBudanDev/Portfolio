@@ -5,8 +5,6 @@ import { statuses } from '../content/site'
 
 // "Currently working on" tiles: each has its own tint and a watermark icon.
 // Clicking a tile opens a short note about the topic underneath it.
-defineProps<{ play: boolean }>()
-
 const { t } = useI18n()
 const root = ref<HTMLElement | null>(null)
 const openId = ref<(typeof statuses)[number]['id'] | null>(null)
@@ -54,7 +52,7 @@ const themes = {
     class="relative z-10 mx-auto grid w-full grid-cols-3 gap-3 sm:flex sm:justify-center sm:gap-10 lg:gap-20"
   >
     <li
-      v-for="(status, index) in statuses"
+      v-for="status in statuses"
       :key="status.id"
       class="sm:relative sm:w-[9.375rem] sm:shrink-0"
       :style="{ '--tint': themes[status.id].tint }"
@@ -94,29 +92,6 @@ const themes = {
           </span>
           <span class="mt-0.5 block truncate text-[0.625rem] leading-snug text-paper/60 max-sm:hidden">
             {{ t(`hero.status.${status.id}.detail`) }}
-          </span>
-
-          <span
-            class="mt-2 block"
-            role="progressbar"
-            :aria-label="t('hero.status.progress')"
-            :aria-valuenow="Math.round(status.progress * 100)"
-            aria-valuemin="0"
-            aria-valuemax="100"
-          >
-            <span class="flex items-baseline justify-between font-mono text-[0.625rem] tracking-wider">
-              <span class="text-mute uppercase max-sm:hidden">{{ t('hero.status.progress') }}</span>
-              <span class="tint tabular-nums">{{ Math.round(status.progress * 100) }}%</span>
-            </span>
-            <span class="mt-1.5 block h-1 overflow-hidden rounded-full bg-line">
-              <span
-                class="bar block h-full origin-left rounded-full transition-transform duration-[1.6s] ease-expo motion-reduce:transition-none"
-                :style="{
-                  transform: `scaleX(${play ? status.progress : 0})`,
-                  transitionDelay: `${1 + index * 0.12}s`,
-                }"
-              />
-            </span>
           </span>
         </span>
       </button>
@@ -170,8 +145,7 @@ const themes = {
   opacity: 0.22;
 }
 
-.dot,
-.bar {
+.dot {
   background: var(--tint);
 }
 </style>

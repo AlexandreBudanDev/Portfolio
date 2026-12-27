@@ -166,8 +166,11 @@ const fileUrl = (file: string) => import.meta.env.BASE_URL + encodeURI(file)
       <span class="font-mono text-xs tracking-wider text-accent">{{ next.ticker }} →</span>
     </RouterLink>
 
-    <footer class="border-t border-line py-6 font-mono text-[0.6875rem] tracking-wider text-mute">
-      © {{ new Date().getFullYear() }} {{ site.name }}
+    <footer class="flex gap-6 border-t border-line py-6 font-mono text-[0.6875rem] tracking-wider text-mute">
+      <span>© {{ new Date().getFullYear() }} {{ site.name }}</span>
+      <RouterLink :to="{ name: 'legal' }" class="uppercase transition-colors hover:text-paper">
+        {{ t('footer.legal') }}
+      </RouterLink>
     </footer>
   </article>
 </template>

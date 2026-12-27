@@ -21,7 +21,8 @@ lockScroll(true)
 
 function updateHeadMeta() {
   const project = route.name === 'project' ? projects.find((entry) => entry.id === route.params.id) : undefined
-  const title = project ? `${project.title} — ${site.name}` : t('meta.title')
+  const pageTitle = project?.title ?? (route.name === 'legal' ? t('legal.title') : undefined)
+  const title = pageTitle ? `${pageTitle} — ${site.name}` : t('meta.title')
   const description = project ? t(`projects.${project.id}.description`) : t('meta.description')
 
   document.title = title
@@ -31,11 +32,13 @@ function updateHeadMeta() {
     ['meta[property="og:description"]', description],
     ['meta[name="twitter:title"]', title],
     ['meta[name="twitter:description"]', description],
+    ['meta[property="og:url"]', site.url + route.path],
     ['meta[property="og:locale"]', locale.value === 'fr' ? 'fr_FR' : 'en_US'],
   ]
   for (const [selector, content] of selectors) {
     document.querySelector(selector)?.setAttribute('content', content)
   }
+  document.querySelector('link[rel="canonical"]')?.setAttribute('href', site.url + route.path)
 }
 
 function onLoaded() {

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { RouterLink } from 'vue-router'
 import Candles from '../components/Candles.vue'
 import SplitText from '../components/SplitText.vue'
 import { site } from '../content/site'
@@ -72,11 +73,16 @@ onBeforeUnmount(() => window.clearInterval(timer))
         <span class="uppercase">{{ t('footer.localTime') }}</span>
         <span class="ml-2 text-paper/80 tabular-nums">{{ localTime }}</span>
       </p>
-      <ul class="flex gap-6">
+      <ul class="flex flex-wrap gap-x-6 gap-y-3">
         <li v-for="social in site.socials" :key="social.label">
           <a :href="social.href" target="_blank" rel="noreferrer" class="uppercase transition-colors hover:text-paper">
             {{ social.label }} ↗
           </a>
+        </li>
+        <li>
+          <RouterLink :to="{ name: 'legal' }" class="uppercase transition-colors hover:text-paper">
+            {{ t('footer.legal') }}
+          </RouterLink>
         </li>
         <li>
           <a href="#top" class="uppercase transition-colors hover:text-paper">{{ t('footer.backToTop') }} ↑</a>

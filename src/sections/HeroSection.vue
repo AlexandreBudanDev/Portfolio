@@ -44,7 +44,7 @@ onBeforeUnmount(() => ctx?.revert())
   <section id="top" ref="section" class="relative flex min-h-svh flex-col px-6 pt-20 pb-8 md:px-10">
     <MarketChart :play="appReady" />
 
-    <StatusTiles data-hero-fade :play="appReady" />
+    <StatusTiles data-hero-fade />
 
     <div class="flex flex-1 flex-col justify-center py-10 max-md:justify-start">
       <p data-hero-fade class="eyebrow flex items-center gap-3">

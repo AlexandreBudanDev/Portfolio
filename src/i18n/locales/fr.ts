@@ -24,7 +24,6 @@ export default {
     chart: 'Indice · base 100 · données illustratives',
     status: {
       live: 'En cours',
-      progress: 'Avancement',
       dev: {
         label: 'Dev',
         title: 'Titre RNCP 7',
@@ -223,11 +222,11 @@ export default {
       context:
         'Disposer d’un socle unique pour héberger mes projets personnels (dont journal-trading) sans dépendre de plateformes managées coûteuses ni sacrifier la sécurité.',
       approach:
-        'Infrastructure provisionnée avec OpenTofu sur un VPS OVH : administration isolée via Tailscale, durcissement et CrowdSec, frontal HTTPS Caddy, forge Git Forgejo et sauvegardes chiffrées hors site avec restic vers Scaleway Object Storage.',
+        'Tout changement passe par du code versionné : préparation du serveur par des scripts idempotents, ressources cloud décrites avec OpenTofu, applications en conteneurs Docker derrière un reverse proxy commun, et sauvegardes chiffrées hors site.',
       outcome: 'Projet en cours — plateforme opérationnelle et documentée (runbook et modèle de sécurité).',
-      h1: 'Administration privée via Tailscale et surface exposée réduite au minimum',
-      h2: 'Protection active avec CrowdSec et reverse proxy HTTPS automatique Caddy',
-      h3: 'Sauvegardes chiffrées hors site automatisées (restic + Scaleway Object Storage)',
+      h1: 'Administration par réseau privé et surface exposée réduite au minimum',
+      h2: 'HTTPS automatique et contrat unique pour brancher une nouvelle application',
+      h3: 'Sauvegardes chiffrées hors site, automatisées et restaurables par application',
       v1: 'Schéma d’architecture de la plateforme',
       v2: 'Validation des configurations OpenTofu et Caddy',
     },
@@ -255,5 +254,25 @@ export default {
     cta: 'Écrire un mail',
     note: 'Ouvert aux opportunités en FinTech et aux projets full-stack.',
   },
-  footer: { localTime: 'Lyon', backToTop: 'Haut de page' },
+  footer: { localTime: 'Lyon', backToTop: 'Haut de page', legal: 'Mentions légales' },
+  legal: {
+    title: 'Mentions légales',
+    back: 'Retour à l’accueil',
+    publisher: {
+      title: 'Éditeur',
+      text: 'Site personnel édité par Alexandre Budan, Lyon (France), qui en est aussi le directeur de la publication.',
+    },
+    host: {
+      title: 'Hébergeur',
+      text: 'OVH SAS, 2 rue Kellermann, 59100 Roubaix, France. Téléphone : 1007 (depuis la France).',
+    },
+    privacy: {
+      title: 'Données personnelles',
+      text: 'Ce site n’utilise ni cookie, ni mesure d’audience, ni service tiers. La langue choisie est mémorisée dans votre navigateur. Pour détecter les attaques et les pannes, le serveur tient des journaux techniques (adresse IP, page demandée, navigateur). Pour toute question ou demande concernant vos données, écrivez à l’adresse de contact.',
+    },
+    content: {
+      title: 'Contenus',
+      text: 'Les textes, visuels et le code du site sont la propriété de leur auteur, sauf mention contraire. Les cours et graphiques affichés sont décoratifs et ne constituent pas un conseil en investissement.',
+    },
+  },
 }

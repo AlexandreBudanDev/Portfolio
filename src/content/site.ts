@@ -2,6 +2,8 @@
 
 export const site = {
   name: 'Alexandre Budan',
+  /** Public address, also written in index.html, robots.txt and sitemap.xml */
+  url: 'https://alexandrebudan.dev',
   initials: 'AB',
   /** Exchange-style symbol used by the chart and the preloader */
   ticker: 'ABUD',
@@ -13,12 +15,8 @@ export const site = {
   ],
 } as const
 
-/** "Currently working on" tiles of the hero. PLACEHOLDER: progress values are made up. */
-export const statuses = [
-  { id: 'dev', progress: 0.45 },
-  { id: 'finance', progress: 0.3 },
-  { id: 'other', progress: 0.6 },
-] as const
+/** "Currently working on" tiles of the hero */
+export const statuses = [{ id: 'dev' }, { id: 'finance' }, { id: 'other' }] as const
 
 export interface Experience {
   /** Key of the translated texts under `experience.<id>` */
@@ -117,7 +115,7 @@ export const projects: Project[] = [
     title: 'infra-vps1',
     kind: 'personal',
     status: 'in_progress',
-    stack: ['OpenTofu', 'Docker', 'Caddy', 'Tailscale', 'CrowdSec', 'restic'],
+    stack: ['Debian', 'Docker', 'Caddy', 'OpenTofu', 'Bash'],
     visuals: [
       { file: 'projects/vps1-1.webp', caption: 'v1' },
       { file: 'projects/vps1-2.webp', caption: 'v2' },

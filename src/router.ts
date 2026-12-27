@@ -4,6 +4,7 @@ import { projects, site } from './content/site'
 import { jumpTo, ScrollTrigger } from './lib/motion'
 import { coverPage, revealPage } from './lib/transition'
 import HomePage from './pages/HomePage.vue'
+import LegalPage from './pages/LegalPage.vue'
 import ProjectPage from './pages/ProjectPage.vue'
 
 export const router = createRouter({
@@ -17,6 +18,7 @@ export const router = createRouter({
       props: true,
       beforeEnter: (to) => projects.some((project) => project.id === to.params.id) || { name: 'home' },
     },
+    { path: '/mentions-legales', name: 'legal', component: LegalPage },
     { path: '/:pathMatch(.*)*', redirect: { name: 'home' } },
   ],
 })
